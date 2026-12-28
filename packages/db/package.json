@@ -1,0 +1,37 @@
+{
+  "name": "@vocalhive/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema/index.d.ts",
+      "import": "./dist/schema/index.js",
+      "default": "./dist/schema/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node dist/scripts/migrate.js",
+    "db:seed": "node dist/seed/run.js",
+    "db:reset": "node dist/scripts/reset.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "drizzle-orm": "0.45.4",
+    "postgres": "4.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "drizzle-kit": "0.31.11"
+  }
+}

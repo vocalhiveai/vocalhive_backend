@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none" role="img" aria-label="Get started">
+  <defs>
+    <linearGradient id="ob-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f4b" />
+      <stop offset="1" stop-color="#071634" />
+    </linearGradient>
+    <linearGradient id="ob-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a3d" />
+      <stop offset="1" stop-color="#ff7a00" />
+    </linearGradient>
+    <linearGradient id="ob-blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3b82f6" />
+      <stop offset="1" stop-color="#1b57d0" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="160" cy="176" rx="120" ry="14" fill="#e6ecfa" />
+  <circle cx="160" cy="92" r="64" fill="url(#ob-bg)" />
+  <rect x="104" y="84" width="112" height="24" rx="12" fill="url(#ob-orange)" />
+  <rect x="88" y="62" width="118" height="24" rx="12" fill="url(#ob-blue)" />
+  <rect x="116" y="106" width="100" height="24" rx="12" fill="#6d3ee8" />
+  <circle cx="232" cy="58" r="9" fill="#ffc24b" />
+  <circle cx="80" cy="84" r="6" fill="#2dd4bf" />
+  <circle cx="244" cy="126" r="5" fill="#ec4899" />
+</svg>

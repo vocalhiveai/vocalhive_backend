@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VocalHive logo mark">
+  <defs>
+    <linearGradient id="vh-mark-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f4b" />
+      <stop offset="1" stop-color="#071634" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#vh-mark-bg)" />
+  <polygon
+    points="32,7 53.5,19.5 53.5,44.5 32,57 10.5,44.5 10.5,19.5"
+    fill="none"
+    stroke="#f5a623"
+    stroke-width="3.5"
+    stroke-linejoin="round"
+  />
+  <rect x="25.5" y="18" width="13" height="21" rx="6.5" fill="#3b82f6" />
+  <path d="M21.5 33.5a10.5 10.5 0 0 0 21 0" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+  <line x1="32" y1="44" x2="32" y2="49" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+  <line x1="27" y1="49.5" x2="37" y2="49.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+</svg>

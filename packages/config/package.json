@@ -1,0 +1,11 @@
+{
+  "name": "@vocalhive/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./eslint": "./eslint.mjs",
+    "./prettier": "./prettier.cjs",
+    "./tailwind-preset": "./tailwind-preset.cjs"
+  }
+}

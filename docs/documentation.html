@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VocalHive Backend — Deployment Guide</title>
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-2: #132c4f;
+    --ink: #16233b;
+    --muted: #5a6b85;
+    --orange: #f97316;
+    --orange-dark: #d95f08;
+    --orange-soft: #fff4ea;
+    --bg: #f5f8fc;
+    --card: #ffffff;
+    --line: #dfe7f2;
+    --code-bg: #0d1726;
+    --code-ink: #dbe7f7;
+    --green: #0f8a5f;
+    --green-soft: #eaf8f1;
+    --red: #b42318;
+    --red-soft: #fef2f0;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(15, 35, 65, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", Inter, system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  a { color: #0b5cad; }
+  a:hover { color: var(--orange-dark); }
+
+  /* Hero */
+  .hero {
+    background:
+      radial-gradient(700px 300px at 88% 110%, rgba(249, 115, 22, 0.32), transparent 70%),
+      linear-gradient(135deg, #091a31 0%, #10284a 55%, #16345c 100%);
+    color: #fff;
+    padding: 52px 24px 64px;
+    border-bottom: 1px solid #0a1a30;
+  }
+  .hero-inner { max-width: 1180px; margin: 0 auto; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 700; letter-spacing: 0.02em; color: #ffb066; font-size: 14px;
+    text-transform: uppercase; margin-bottom: 18px;
+  }
+  .brand-mark {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: linear-gradient(145deg, #ffb066, #f97316);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #132c4f; font-weight: 800; font-size: 14px;
+  }
+  .hero h1 {
+    margin: 0 0 12px; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.12;
+    letter-spacing: -0.02em; max-width: 820px;
+  }
+  .hero p.lead {
+    margin: 0; max-width: 760px; color: #c9d9ee; font-size: 18px;
+  }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+  }
+  .meta span {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    padding: 5px 11px; border-radius: 999px; font-size: 13px; color: #e6f0fc;
+  }
+
+  /* Layout */
+  .layout {
+    max-width: 1180px; margin: 0 auto; padding: 34px 24px 70px;
+    display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 34px;
+    align-items: start;
+  }
+  .toc {
+    position: sticky; top: 20px;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 18px 18px 14px; box-shadow: var(--shadow);
+  }
+  .toc h2 {
+    margin: 0 0 10px; font-size: 12px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .toc ol { margin: 0; padding-left: 20px; font-size: 14px; }
+  .toc li { margin: 6px 0; }
+  .toc a { text-decoration: none; color: var(--ink); }
+  .toc a:hover { color: var(--orange-dark); text-decoration: underline; }
+
+  main { min-width: 0; }
+
+  section {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 26px 28px; margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  section > h2 {
+    margin: 0 0 6px; font-size: 25px; line-height: 1.25; letter-spacing: -0.01em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  section > h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 9px; flex: 0 0 auto;
+    background: var(--orange-soft); color: var(--orange-dark);
+    font-size: 15px; font-weight: 800;
+  }
+  section h3 { margin: 24px 0 8px; font-size: 19px; line-height: 1.3; }
+  section h4 { margin: 18px 0 6px; font-size: 16px; }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0; padding-left: 23px; }
+  li { margin: 5px 0; }
+
+  /* Code */
+  code {
+    font-family: "Cascadia Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    font-size: 0.9em; background: #eef3fa; color: #17345c;
+    padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere;
+  }
+  pre {
+    margin: 10px 0 14px; padding: 15px 18px; border-radius: 10px;
+    background: var(--code-bg); color: var(--code-ink);
+    overflow-x: auto; font-size: 14px; line-height: 1.55;
+    border: 1px solid #1d304b;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+  .cmd-label {
+    display: inline-block; margin: 12px 0 0; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted);
+  }
+  .cmd-label + pre { margin-top: 5px; }
+
+  /* Callouts */
+  .callout {
+    border-radius: 10px; padding: 12px 15px; margin: 14px 0;
+    border: 1px solid var(--line); background: #f7faff;
+    font-size: 15px;
+  }
+  .callout strong { display: block; margin-bottom: 2px; }
+  .callout.note { background: #f1f7ff; border-color: #cfe1fa; }
+  .callout.warn { background: var(--orange-soft); border-color: #f7cda8; }
+  .callout.safe { background: var(--green-soft); border-color: #bfe8d4; }
+  .callout.danger { background: var(--red-soft); border-color: #f4c7c1; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f1f6fc; font-size: 13px; letter-spacing: 0.03em; color: #34465f; }
+  tr:last-child td { border-bottom: 0; }
+
+  /* Steps */
+  .step-card {
+    border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px;
+    margin: 16px 0; background: #fcfdff;
+  }
+  .step-card.current { border-color: #f5c193; background: #fffaf5; }
+  .step-top { display: flex; align-items: flex-start; gap: 12px; }
+  .step-badge {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--navy); color: #fff; font-weight: 800; font-size: 14px;
+  }
+  .step-card.current .step-badge { background: var(--orange); }
+  .step-card h3 { margin: 2px 0 4px; font-size: 18px; }
+  .step-card p { margin-top: 0; }
+
+  /* Figures / screenshots */
+  figure {
+    margin: 18px 0; border: 1px solid var(--line); border-radius: 12px;
+    overflow: hidden; background: #0e1c30; box-shadow: var(--shadow);
+  }
+  figure img { display: block; width: 100%; height: auto; }
+  figure.light { background: #eef3fa; }
+  figcaption {
+    background: #fff; color: var(--muted); font-size: 13.5px; line-height: 1.45;
+    padding: 10px 14px; border-top: 1px solid var(--line);
+  }
+  figcaption strong { color: var(--ink); }
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 2px 7px; border-radius: 999px;
+    vertical-align: 1px; margin-right: 6px;
+  }
+  .tag.example { background: #fff0e2; color: #a84800; border: 1px solid #f4c49c; }
+  .tag.capture { background: #e9f7f0; color: #0b6f4d; border: 1px solid #b9e4d0; }
+
+  /* Architecture */
+  .arch {
+    display: grid; gap: 12px; margin: 16px 0;
+    grid-template-columns: 1fr 1.2fr 1.2fr;
+  }
+  .arch-col { display: grid; gap: 10px; }
+  .arch-box {
+    border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px;
+    background: #f9fbff; font-size: 14px;
+  }
+  .arch-box strong { display: block; font-size: 14px; }
+  .arch-box span { color: var(--muted); font-size: 13px; }
+  .arch-col .label {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; padding: 2px 2px 0;
+  }
+  .arch-box.edge { border-color: #f2c39d; background: #fff7ef; }
+  .arch-box.infra { border-color: #cfe1fa; background: #f2f7ff; }
+
+  /* Checklist */
+  .checklist { list-style: none; padding-left: 0; }
+  .checklist li { padding-left: 28px; position: relative; margin: 8px 0; }
+  .checklist li::before {
+    content: "✓"; position: absolute; left: 0; top: 1px;
+    width: 19px; height: 19px; border-radius: 6px; background: var(--green-soft);
+    color: var(--green); font-weight: 800; font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  .footer {
+    max-width: 1180px; margin: 0 auto; padding: 0 24px 46px;
+    color: var(--muted); font-size: 13.5px;
+  }
+  .footer strong { color: var(--ink); }
+
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; padding-top: 22px; }
+    .toc { position: static; }
+    .arch { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 20px 17px; }
+    .hero { padding: 36px 18px 44px; }
+    pre { font-size: 13px; padding: 12px 13px; }
+  }
+  @media print {
+    body { background: #fff; }
+    .hero { background: #0b1f3a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .layout { display: block; padding: 20px; }
+    .toc { position: static; page-break-after: always; }
+    section { box-shadow: none; page-break-inside: avoid; }
+    figure { page-break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><span class="brand-mark">VH</span> VocalHive Super Admin</div>
+    <h1>Deploy the VocalHive backend</h1>
+    <p class="lead">A step-by-step guide to install, configure and verify the VocalHive production-style stack on one Docker host. It covers the installer, the 9-step Installation Wizard, health checks, sign in and day-to-day operations.</p>
+    <div class="meta">
+      <span>Production stack: Docker Compose</span>
+      <span>Node.js 22+</span>
+      <span>pnpm 9+ (repo uses 10.31.0)</span>
+      <span>Last updated: 28 Dec 2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Table of contents">
+    <h2>On this page</h2>
+    <ol>
+      <li><a href="#overview">What you deploy</a></li>
+      <li><a href="#requirements">Requirements</a></li>
+      <li><a href="#step-1">Get the code ready</a></li>
+      <li><a href="#step-2">Run the installer</a></li>
+      <li><a href="#step-3">Check stack health</a></li>
+      <li><a href="#step-4">Open the Setup Wizard</a></li>
+      <li><a href="#step-5">Sign in</a></li>
+      <li><a href="#step-6">Post-install setup</a></li>
+      <li><a href="#operations">Common operations</a></li>
+      <li><a href="#troubleshooting">Troubleshooting</a></li>
+      <li><a href="#screenshots">Screenshot notes</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section id="overview">
+      <h2><span class="num">1</span> What you deploy</h2>
+      <p class="sub">One Docker Compose project named <code>vocalhive</code> runs the full backend. Nginx is the only public entry point. Every other service stays on internal Docker networks.</p>
+
+      <div class="arch" aria-label="Deployment architecture diagram">
+        <div class="arch-col">
+          <div class="label">Public entry</div>
+          <div class="arch-box edge">
+            <strong>nginx</strong>
+            <span>Host port <code>HTTP_PORT</code> (default 80). Serves the web app, proxies <code>/api</code>, <code>/api/docs</code>, <code>/socket.io</code> and <code>/grafana/</code>. Adds security headers.</span>
+          </div>
+        </div>
+        <div class="arch-col">
+          <div class="label">Application</div>
+          <div class="arch-box">
+            <strong>web (Next.js)</strong>
+            <span>Internal port 3000. Super Admin console and Installation Wizard.</span>
+          </div>
+          <div class="arch-box">
+            <strong>api (NestJS + Fastify)</strong>
+            <span>Internal port 4000. REST API, OpenAPI, Socket.IO, migrations on start-up.</span>
+          </div>
+          <div class="arch-box">
+            <strong>worker (BullMQ)</strong>
+            <span>Internal port 9464. Queues, outbox dispatcher, scheduled jobs, health and metrics.</span>
+          </div>
+        </div>
+        <div class="arch-col">
+          <div class="label">Internal services (no host ports)</div>
+          <div class="arch-box infra">
+            <strong>PostgreSQL 16 · Redis 7</strong>
+            <span>Database and cache/queues. Required by api, worker and the Setup Wizard.</span>
+          </div>
+          <div class="arch-box infra">
+            <strong>MinIO · Mailpit</strong>
+            <span>Object storage (4 buckets) and internal mail capture. Use a real SMTP relay for live mail.</span>
+          </div>
+          <div class="arch-box infra">
+            <strong>Prometheus · Grafana</strong>
+            <span>Metrics and dashboards. Prometheus is internal only. Grafana is at <code>/grafana/</code> for private network addresses only.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Service</th><th>Host access</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>nginx</code></td><td><code>HTTP_PORT</code> (default 80)</td><td>Public entry point, reverse proxy, security headers, TLS-ready config</td></tr>
+            <tr><td><code>web</code></td><td>None (internal 3000)</td><td>Next.js Super Admin console and Installation Wizard</td></tr>
+            <tr><td><code>api</code></td><td>None (internal 4000)</td><td>NestJS API, health checks, metrics, Socket.IO, OpenAPI at <code>/api/docs</code></td></tr>
+            <tr><td><code>worker</code></td><td>None (internal 9464)</td><td>BullMQ workers, outbox sweep, scheduled jobs, worker metrics</td></tr>
+            <tr><td><code>postgres</code></td><td>None (internal 5432)</td><td>PostgreSQL 16 data store (volume <code>postgres_data</code>)</td></tr>
+            <tr><td><code>redis</code></td><td>None (internal 6379)</td><td>Cache, queues and realtime adapter (volume <code>redis_data</code>)</td></tr>
+            <tr><td><code>minio</code></td><td>None (internal 9000/9001)</td><td>S3-compatible storage (volume <code>minio_data</code>)</td></tr>
+            <tr><td><code>mailpit</code></td><td>None (internal 1025)</td><td>Default internal SMTP capture for the production-style stack</td></tr>
+            <tr><td><code>prometheus</code></td><td>None (internal 9090)</td><td>Metrics collection and alert rules</td></tr>
+            <tr><td><code>grafana</code></td><td>Through nginx at <code>/grafana/</code></td><td>Dashboards, private network addresses only</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Two install modes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mode</th><th>Command</th><th>What starts</th><th>Wizard URL</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Production-style stack</strong> (default)</td>
+              <td><code>bash scripts/install.sh</code></td>
+              <td>All 10 services in Docker. Nginx on <code>HTTP_PORT</code> (default 80).</td>
+              <td><code>http://&lt;host&gt;[:HTTP_PORT]/setup?token=…</code></td>
+            </tr>
+            <tr>
+              <td><strong>Local development</strong></td>
+              <td><code>bash scripts/install.sh --dev</code></td>
+              <td>Only PostgreSQL, Redis, MinIO and Mailpit in Docker. Then run <code>pnpm dev</code> on the host.</td>
+              <td><code>http://localhost:3000/setup?token=…</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout note">
+        <strong>About the wizard link</strong>
+        The installer prints a wizard link built from <code>WEB_URL</code> in <code>.env</code>. In the production stack, nginx is the public entry point. Set <code>HTTP_PORT</code> and <code>WEB_URL</code> to the same public address before you start: for example <code>HTTP_PORT=80</code> with <code>WEB_URL=http://localhost</code>, or <code>HTTP_PORT=8080</code> with <code>WEB_URL=http://localhost:8080</code>. If the printed link uses port 3000 while nginx is on port 80, open the same path on the nginx port instead.
+      </div>
+    </section>
+
+    <section id="requirements">
+      <h2><span class="num">2</span> Requirements</h2>
+      <p class="sub">Check these items on the Docker host before you install.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Minimum</th><th>Check command</th></tr></thead>
+          <tbody>
+            <tr><td>Node.js</td><td>22 or newer (LTS)</td><td><code>node --version</code></td></tr>
+            <tr><td>pnpm</td><td>9 or newer (repo uses 10.31.0)</td><td><code>pnpm --version</code></td></tr>
+            <tr><td>Docker Engine + Compose</td><td>Docker Desktop or Docker Engine with Compose v2</td><td><code>docker compose version</code></td></tr>
+            <tr><td>Docker daemon</td><td>Running and reachable</td><td><code>docker ps</code></td></tr>
+            <tr><td>Shell (Windows)</td><td>Git Bash (recommended) or PowerShell 5+</td><td>—</td></tr>
+            <tr><td>Free host port</td><td><code>HTTP_PORT</code>, default 80</td><td><code>netstat -ano | grep ':80 '</code></td></tr>
+            <tr><td>Disk and memory</td><td>Plan for images, 5 Docker volumes and backups</td><td><code>docker system df</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Install missing tools</h3>
+      <span class="cmd-label">Git Bash / Linux / macOS</span>
+      <pre><code>node --version          # v22.x or newer
+corepack enable         # gives you pnpm
+pnpm --version          # 9.x or newer
+docker compose version  # Docker Compose v2
+docker ps               # daemon must answer</code></pre>
+
+      <span class="cmd-label">Windows PowerShell</span>
+      <pre><code>node --version
+pnpm --version
+docker compose version
+docker ps</code></pre>
+
+      <div class="callout warn">
+        <strong>Windows note</strong>
+        Start Docker Desktop before you run the installer. The <code>.sh</code> scripts need Git Bash. In PowerShell, use <code>scripts/install.ps1</code> instead. Do not run the bash scripts from <code>cmd.exe</code>.
+      </div>
+    </section>
+
+    <section id="step-1">
+      <h2><span class="num">3</span> Step 1 — Get the code ready</h2>
+      <p class="sub">Open a shell in the repository root. All commands below run from that folder.</p>
+
+      <span class="cmd-label">Git Bash on Windows</span>
+      <pre><code>cd /c/eservicelab/vocalhivebackend
+ls package.json docker-compose.yml scripts/install.sh</code></pre>
+
+      <span class="cmd-label">Linux / macOS</span>
+      <pre><code>cd /path/to/vocalhivebackend
+ls package.json docker-compose.yml scripts/install.sh</code></pre>
+
+      <span class="cmd-label">Windows PowerShell</span>
+      <pre><code>cd C:\eservicelab\vocalhivebackend
+Get-ChildItem package.json, docker-compose.yml, scripts\install.ps1</code></pre>
+
+      <p>Optional: install workspace dependencies now if you plan to run checks, builds or local development commands:</p>
+      <pre><code>pnpm install</code></pre>
+
+      <div class="callout note">
+        <strong>Keep secrets out of Git</strong>
+        <code>.env</code> and <code>.setup-token</code> are git-ignored and must stay on the host only. Never commit them or paste real values into tickets or chat.
+      </div>
+    </section>
+
+    <section id="step-2">
+      <h2><span class="num">4</span> Step 2 — Run the installer</h2>
+      <p class="sub">The installer checks the tools, creates strong secrets, starts the stack and waits for all health checks.</p>
+
+      <span class="cmd-label">Production stack — Git Bash / Linux / macOS</span>
+      <pre><code>bash scripts/install.sh</code></pre>
+
+      <span class="cmd-label">Production stack — Windows PowerShell</span>
+      <pre><code>powershell -ExecutionPolicy Bypass -File scripts/install.ps1</code></pre>
+
+      <span class="cmd-label">Local development infrastructure only (then run pnpm dev) — Git Bash</span>
+      <pre><code>bash scripts/install.sh --dev
+pnpm dev</code></pre>
+
+      <span class="cmd-label">Local development infrastructure only — PowerShell</span>
+      <pre><code>powershell -ExecutionPolicy Bypass -File scripts/install.ps1 -Dev
+pnpm dev</code></pre>
+
+      <p>The script does these things in order:</p>
+      <ol>
+        <li>Checks Node.js 22+, pnpm 9+ and Docker Compose v2.</li>
+        <li>Creates <code>.env</code> from <code>.env.example</code> when it does not exist. It generates random values for <code>POSTGRES_PASSWORD</code>, <code>REDIS_PASSWORD</code>, <code>JWT_ACCESS_SECRET</code>, <code>JWT_REFRESH_SECRET</code>, <code>ENCRYPTION_KEY</code> and <code>SETUP_TOKEN</code>. It does not print the secrets.</li>
+        <li>Writes the setup token to <code>.setup-token</code> (mode 0600, git-ignored).</li>
+        <li>Starts the Compose stack with <code>docker compose up -d</code> and waits until every container reports healthy (default timeout 240 seconds).</li>
+        <li>Reads the <code>installed</code> flag from PostgreSQL. On an installed system it prints <em>Already installed</em> plus the login URL and stops without changing data.</li>
+        <li>Prints the setup token and the Installation Wizard URL.</li>
+      </ol>
+
+      <figure>
+        <img src="screenshots/07-terminal-install.png" alt="Example terminal output after running scripts/install.sh. It shows tool checks, Compose start, the message VocalHive is ready for installation, a setup token placeholder, the wizard URL and the next steps.">
+        <figcaption><span class="tag example">Example output</span><strong>Installer output.</strong> The real installer prints your generated setup token and your public URL. Container names and timing lines can differ.</figcaption>
+      </figure>
+
+      <div class="callout warn">
+        <strong>Before first start: set the public URL</strong>
+        If <code>HTTP_PORT</code> is not 80, add <code>HTTP_PORT</code> and set <code>WEB_URL</code> in <code>.env</code> to the same public address before you run the installer. Example: <code>HTTP_PORT=8080</code> and <code>WEB_URL=http://localhost:8080</code>. Then re-run the installer; it keeps an existing <code>.env</code> unchanged and starts the stack with your values.
+      </div>
+
+      <h3>Installer options</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Option (bash)</th><th>Option (PowerShell)</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><code>--dev</code></td><td><code>-Dev</code></td><td>Start only PostgreSQL, Redis, MinIO and Mailpit.</td></tr>
+            <tr><td><code>--prod</code> (default)</td><td><code>-Prod</code> (default)</td><td>Start the full production Compose stack.</td></tr>
+            <tr><td><code>--force</code></td><td><code>-Force</code></td><td>Regenerate <code>.env</code> secrets. Ignored on an installed system. Do not use when a PostgreSQL volume already exists: the volume keeps the old password.</td></tr>
+            <tr><td><code>--help</code></td><td><code>-Help</code></td><td>Show usage.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Other ways to start</h3>
+      <p><code>pnpm setup</code>, <code>pnpm setup:prod</code> and <code>pnpm setup:dev</code> create <code>.env</code> when missing, start the matching Compose project and wait for health. They do not check tools or print the installed state. To start fully by hand:</p>
+      <pre><code>cp .env.example .env      # then replace every replace-with-... value
+docker compose config     # validate the resolved stack
+docker compose up -d --build
+docker compose ps</code></pre>
+
+      <div class="callout danger">
+        <strong>Never use docker compose down -v</strong>
+        <code>down -v</code> deletes the database, Redis and storage volumes. Use plain <code>docker compose down</code> to stop the stack and keep data.
+      </div>
+    </section>
+
+    <section id="step-3">
+      <h2><span class="num">5</span> Step 3 — Check stack health</h2>
+      <p class="sub">Confirm that every container is healthy before you open the wizard.</p>
+
+      <pre><code>docker compose ps
+curl -fsS http://localhost/healthz
+curl -fsS http://localhost/api/v1/admin/health</code></pre>
+
+      <p>If you changed <code>HTTP_PORT</code>, use that port in the URLs, for example <code>http://localhost:8080/healthz</code>.</p>
+
+      <figure>
+        <img src="screenshots/08-terminal-verify.png" alt="Example terminal output showing docker compose ps with all ten services healthy, healthz returning ok, and the API health endpoint returning status ok with database, redis, storage, mail and queues up.">
+        <figcaption><span class="tag example">Example output</span><strong>Healthy stack verification.</strong> Your latency numbers and timestamps will differ. All ten services must show <code>Up … (healthy)</code>.</figcaption>
+      </figure>
+
+      <h3>What the health responses mean</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Check</th><th>Good result</th><th>If it fails</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /healthz</code></td><td><code>ok</code> — nginx is serving</td><td>Nginx is not up or the port is wrong; check <code>docker compose logs nginx</code> and <code>HTTP_PORT</code>.</td></tr>
+            <tr><td><code>GET /api/v1/admin/health</code></td><td>HTTP 200 with <code>"status": "ok"</code> and all five services <code>up</code></td><td><code>503</code> means PostgreSQL or Redis is down. <code>200</code> with <code>"status": "degraded"</code> means mail, storage or queues is down. Check <code>docker compose logs api postgres redis</code>.</td></tr>
+            <tr><td><code>docker compose ps</code></td><td>All 10 services are <code>Up … (healthy)</code></td><td>Inspect the unhealthy service with <code>docker compose logs --tail=200 &lt;service&gt;</code>.</td></tr>
+            <tr><td>OpenAPI UI</td><td><code>http://localhost/api/docs</code> loads</td><td>Check the API container and nginx <code>/api/docs</code> location.</td></tr>
+            <tr><td>Grafana</td><td><code>http://localhost/grafana/</code> loads from a private network address</td><td>Public IPs are denied by design. Check <code>docker compose logs grafana</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout note">
+        <strong>Metrics</strong>
+        Prometheus scrapes API <code>/metrics</code> (port 4000) and worker <code>/metrics</code> (port 9464) on the internal Docker network. Those ports are not published on the host in the production stack. Use Prometheus or Grafana, or check from inside a container: <code>docker compose exec api wget -qO- http://127.0.0.1:4000/metrics | head</code>.
+      </div>
+    </section>
+
+    <section id="step-4">
+      <h2><span class="num">6</span> Step 4 — Open the Installation Wizard</h2>
+      <p class="sub">Use the wizard link printed by the installer. Complete all 9 steps in order. Progress is saved on the server, so you can resume after a refresh.</p>
+
+      <h3>6.1 Open the wizard link or enter the token</h3>
+      <p>The installer prints a URL like <code>http://&lt;host&gt;[:HTTP_PORT]/setup?token=&lt;SETUP_TOKEN&gt;</code>. You can also open <code>/setup</code> and paste the token from the terminal output or from the <code>.setup-token</code> file. The token is removed from the address bar after the first check and stays in the tab memory only.</p>
+
+      <figure class="light">
+        <img src="screenshots/02-setup-entry.png" alt="VocalHive Installation Wizard entry page with a dark brand panel on the left and an Enter your setup token form on the right.">
+        <figcaption><span class="tag capture">UI screenshot</span><strong>Installation Wizard entry.</strong> Open <code>/setup</code> without a token to see this page. Paste the token from the installer or <code>.setup-token</code>.</figcaption>
+      </figure>
+
+      <div class="step-card current">
+        <div class="step-top"><span class="step-badge">1</span><div>
+          <h3>Requirements</h3>
+          <p>The wizard checks Node.js, app version, API, PostgreSQL, Redis, S3, writable storage and the system clock. Fix any failed service, then select <strong>Retry checks</strong>. <strong>Continue to general settings</strong> stays disabled until every check passes.</p>
+        </div></div>
+      </div>
+
+      <div class="step-card current">
+        <div class="step-top"><span class="step-badge">2</span><div>
+          <h3>General settings</h3>
+          <p>Enter the platform name, public admin URL, support email, default currency (NGN, GHS, KES or USD), timezone (IANA name, for example <code>Africa/Lagos</code>) and locale (for example <code>en-NG</code>). You can also upload an optional logo: PNG, JPEG or WebP, up to 1.4 MB, stored in the public branding bucket. Select <strong>Save and continue</strong>.</p>
+        </div></div>
+      </div>
+
+      <figure class="light">
+        <img src="screenshots/03-setup-general.png" alt="Installation Wizard step 2 of 9, General settings, with fields for Platform name, Admin URL, Support email, Default currency, Timezone, Locale and an optional platform logo upload.">
+        <figcaption><span class="tag capture">UI screenshot</span><strong>Step 2 — General settings.</strong> Use the address people will actually open, for example <code>https://admin.example.com</code> in production.</figcaption>
+      </figure>
+
+      <div class="step-card current">
+        <div class="step-top"><span class="step-badge">3</span><div>
+          <h3>Database</h3>
+          <p>The wizard tests the PostgreSQL connection and shows host, port, database name, SSL mode, applied migration count and schema version. Select <strong>Run migrations</strong> to apply pending migrations. When the schema is up to date, select <strong>Continue to cache and queues</strong>.</p>
+        </div></div>
+      </div>
+
+      <figure class="light">
+        <img src="screenshots/04-setup-database.png" alt="Installation Wizard step 3 of 9, Database, showing host postgres, port 5432, database vocalhive, SSL mode disable, schema status with 1 migration applied, and buttons for Test connection, Run migrations and Continue to cache and queues.">
+        <figcaption><span class="tag capture">UI screenshot</span><strong>Step 3 — Database.</strong> After migration, the success message states how many new migrations were applied and enables Continue.</figcaption>
+      </figure>
+
+      <div class="step-card">
+        <div class="step-top"><span class="step-badge">4</span><div>
+          <h3>Cache and queues</h3>
+          <p>The wizard tests Redis and lists the registered BullMQ queues. Select <strong>Test Redis and queues</strong> if needed, then <strong>Continue to storage</strong>.</p>
+        </div></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-top"><span class="step-badge">5</span><div>
+          <h3>Storage</h3>
+          <p>Select <strong>Create buckets</strong> to create the four required buckets: <code>vocalhive-public</code>, <code>vocalhive-media</code>, <code>vocalhive-private</code> and <code>vocalhive-exports</code>. Then select <strong>Test write, read and delete</strong> to prove the object round trip. Select <strong>Continue to Super Admin</strong>.</p>
+        </div></div>
+      </div>
+
+      <div class="step-card current">
+        <div class="step-top"><span class="step-badge">6</span><div>
+          <h3>Super Admin account</h3>
+          <p>Create the first and only Super Admin from setup. There are no default credentials. Enter a full name, email address and a strong password: at least 12 characters with upper and lower case letters, a number and a symbol. Select <strong>Create Super Admin and continue</strong>. Later sign in with this email and password.</p>
+        </div></div>
+      </div>
+
+      <figure class="light">
+        <img src="screenshots/05-setup-admin.png" alt="Installation Wizard step 6 of 9, Super Admin account, with fields for Full name, Email address, Password and Confirm password, password rules and a Create Super Admin and continue button.">
+        <figcaption><span class="tag capture">UI screenshot</span><strong>Step 6 — Super Admin account.</strong> The password rule indicators turn green as each condition is met.</figcaption>
+      </figure>
+
+      <div class="step-card">
+        <div class="step-top"><span class="step-badge">7</span><div>
+          <h3>Optional integrations</h3>
+          <p>Add Paystack, Mureka, SMTP, SMS, Sentry and FCM credentials if you have them. Secrets are encrypted with AES-256-GCM and shown masked only. You can skip this step and add credentials later in the console.</p>
+        </div></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-top"><span class="step-badge">8</span><div>
+          <h3>Reference data</h3>
+          <p>Seed the reference data: roles, permissions, report definitions, fee rules, coin prices, gift categories, AI providers and subscription plans. The platform starts empty.</p>
+        </div></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-top"><span class="step-badge">9</span><div>
+          <h3>Finish</h3>
+          <p>Review the summary, run the final checks, then finish. The wizard sets <code>installed = true</code>, locks the setup routes and redirects you to sign in with the Super Admin email. After this, setup requests return <code>409 INSTALLATION_LOCKED</code> and the setup token no longer works.</p>
+        </div></div>
+      </div>
+
+      <figure class="light">
+        <img src="screenshots/06-setup-locked.png" alt="A locked Installation Wizard page with a lock icon, the heading This platform is already installed, and buttons Go to login and Back to home.">
+        <figcaption><span class="tag capture">UI screenshot</span><strong>Setup is locked after completion.</strong> Opening the wizard again shows this page. Use <code>/login</code> from now on.</figcaption>
+      </figure>
+
+      <div class="callout safe">
+        <strong>After the wizard</strong>
+        Remove <code>.setup-token</code> from the host after you sign in. Do not delete <code>.env</code>: the stack reads it on every start.
+      </div>
+    </section>
+
+    <section id="step-5">
+      <h2><span class="num">7</span> Step 5 — Sign in</h2>
+      <p class="sub">Open the admin console and sign in with the Super Admin account created in step 6 of the wizard.</p>
+
+      <p>Open <code>http://localhost/login</code> (or <code>https://&lt;your-domain&gt;/login</code>), or use the login URL printed by the installer on later runs. Enter the Super Admin email and password, then select <strong>Sign in</strong>.</p>
+
+      <figure class="light">
+        <img src="screenshots/01-login.png" alt="VocalHive Super Admin sign in page with a dark brand panel on the left and email address, password and Sign in fields on the right.">
+        <figcaption><span class="tag capture">UI screenshot</span><strong>Super Admin sign in.</strong> After the first sign in, enable two-factor authentication and create more admins from the console, not from setup.</figcaption>
+      </figure>
+
+      <h3>First sign-in checklist</h3>
+      <ul class="checklist">
+        <li>Sign in succeeds and the dashboard opens.</li>
+        <li>Your admin account appears under People → Admins.</li>
+        <li>Two-factor authentication is set up for the Super Admin account.</li>
+        <li>No browser console or network errors appear on the dashboard.</li>
+      </ul>
+
+      <div class="callout note">
+        <strong>Password reset</strong>
+        If you lose the Super Admin password, run the reset helper on the host and then sign in again:
+        <pre style="margin-bottom:4px"><code>docker compose exec api node apps/api/dist/scripts/reset-password.js admin@example.com</code></pre>
+        Add <code>--password '&lt;new-strong-password&gt;'</code> to set it without a prompt. The helper clears lockout and revokes active sessions for that admin.
+      </div>
+    </section>
+
+    <section id="step-6">
+      <h2><span class="num">8</span> Step 6 — Post-install setup</h2>
+      <p class="sub">Do these steps before you send real traffic to the admin console.</p>
+
+      <h3>Public URL and TLS</h3>
+      <ol>
+        <li>Set <code>WEB_URL</code>, <code>API_URL</code> and <code>COOKIE_DOMAIN</code> in <code>.env</code> to your real domain.</li>
+        <li>For HTTPS, follow the commented HTTPS server block in <code>infra/nginx/templates/default.conf.template</code>: put <code>fullchain.pem</code> and <code>privkey.pem</code> in <code>infra/nginx/certs/</code>, mount that folder at <code>/etc/nginx/certs:ro</code> on the <code>nginx</code> service, publish <code>"443:443"</code>, uncomment the block, and enable HSTS.</li>
+        <li>Restart the stack and confirm <code>https://&lt;domain&gt;/healthz</code> and <code>https://&lt;domain&gt;/api/v1/admin/health</code>.</li>
+      </ol>
+
+      <h3>Real email</h3>
+      <p>By default the production stack captures mail in the internal Mailpit service so health checks stay green. To send real mail, set these values in <code>.env</code>, then recreate the API and worker containers:</p>
+      <pre><code>PROD_SMTP_HOST=smtp.your-provider.example
+PROD_SMTP_PORT=587
+PROD_SMTP_SECURE=false
+SMTP_USER=your-smtp-user
+SMTP_PASSWORD=your-smtp-password
+MAIL_FROM=VocalHive &lt;no-reply@your-domain.example&gt;
+
+pnpm stack:recreate -- --no-build</code></pre>
+
+      <h3>Storage public URL</h3>
+      <p>MinIO stays on the internal network in the production stack. If the console or mobile clients must load uploaded media from outside the host, point <code>S3_PUBLIC_ORIGIN</code>, <code>NEXT_PUBLIC_S3_PUBLIC_URL</code> and the S3 settings at a public object-storage endpoint, then rebuild the web image. Otherwise set them to the public HTTPS path that your proxy serves for the public bucket.</p>
+
+      <h3>Network exposure</h3>
+      <ul>
+        <li>Allow inbound traffic only to <code>HTTP_PORT</code> (and 443 when TLS is enabled).</li>
+        <li>Do not publish PostgreSQL, Redis, MinIO, Mailpit, Prometheus or Grafana ports on the host.</li>
+        <li>Grafana at <code>/grafana/</code> allows loopback and private network ranges only. Use a VPN or private network to reach it.</li>
+      </ul>
+
+      <h3>Backups</h3>
+      <p>Take a first backup after installation and keep a copy off the host:</p>
+      <pre><code>./scripts/backup.sh
+ls -lh backups/</code></pre>
+      <p>The script writes <code>backups/postgres-&lt;timestamp&gt;.dump</code> and <code>backups/redis-&lt;timestamp&gt;.tar.gz</code>. Back up the MinIO volume too (see <code>docs/runbook.md</code>, section 3). Test a restore at least monthly.</p>
+
+      <div class="callout warn">
+        <strong>Secrets</strong>
+        Store <code>.env</code> in a password manager, not in the repository. To rotate a secret, follow the table in <code>docs/runbook.md</code>, section 5. For <code>ENCRYPTION_KEY</code>, re-encrypt stored secrets before you remove an old key.
+      </div>
+    </section>
+
+    <section id="operations">
+      <h2><span class="num">9</span> Common operations</h2>
+      <p class="sub">Use these commands from the repository root.</p>
+
+      <h3>View status and logs</h3>
+      <pre><code>docker compose ps
+docker compose logs -f api worker nginx
+docker compose logs --tail=200 api
+curl -fsS http://localhost/api/v1/admin/health</code></pre>
+
+      <h3>Stop and start</h3>
+      <pre><code>docker compose stop            # stop containers, keep them
+docker compose start           # start them again
+docker compose down            # remove containers and networks, KEEP volumes
+docker compose up -d           # start the stack again</code></pre>
+
+      <h3>Deploy API or worker code changes</h3>
+      <pre><code>pnpm stack:recreate</code></pre>
+      <p>This builds the <code>api</code> and <code>worker</code> images, recreates both containers, waits for health, reloads nginx so it resolves the new API address, and checks API health through nginx. Add <code>-- --no-build</code> when only container settings changed:</p>
+      <pre><code>pnpm stack:recreate -- --no-build</code></pre>
+
+      <h3>Upgrade the stack</h3>
+      <pre><code>./scripts/backup.sh
+git pull
+docker compose build
+docker compose up -d
+docker compose exec api node apps/api/dist/scripts/export-openapi.js || true
+curl -fsS http://localhost/api/v1/admin/health
+curl -fsS http://localhost/healthz</code></pre>
+      <p>The API runs database migrations on start-up through the shared migration runner. Roll back by checking out the previous release tag, rebuilding the images and restoring the backup taken before the upgrade.</p>
+
+      <h3>Backup and restore</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Task</th><th>Command</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Back up PostgreSQL and Redis</td><td><code>./scripts/backup.sh</code></td><td>Writes dumps to <code>backups/</code>.</td></tr>
+            <tr><td>Validate a PostgreSQL dump</td><td><code>./scripts/restore.sh backups/postgres-&lt;timestamp&gt;.dump vocalhive_restore</code></td><td>Restores into a copy database first. Never overwrite production without a fresh backup.</td></tr>
+            <tr><td>Reset Super Admin password</td><td><code>docker compose exec api node apps/api/dist/scripts/reset-password.js admin@example.com</code></td><td>Clears lockout, revokes sessions, writes an audit row.</td></tr>
+            <tr><td>Inspect failed jobs</td><td><code>docker compose exec redis redis-cli -a "$REDIS_PASSWORD" --no-auth-warning keys 'bull:*:failed'</code></td><td>Or use <code>/platform/monitoring?tab=queues</code> in the console to retry or drain failed jobs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Detailed recovery steps, MinIO volume backup, Redis restore and incident response are in <code>docs/runbook.md</code>.</p>
+    </section>
+
+    <section id="troubleshooting">
+      <h2><span class="num">10</span> Troubleshooting</h2>
+      <p class="sub">Start with <code>docker compose ps</code> and the logs of the failing service.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><code>Missing required tool: node</code>, <code>pnpm</code> or <code>docker</code></td>
+              <td>The tool is not on <code>PATH</code>.</td>
+              <td>Install Node.js 22+, pnpm 9+ and Docker Desktop or Docker Engine with Compose v2. Open a new shell so PATH changes apply.</td>
+            </tr>
+            <tr>
+              <td><code>docker ps</code> cannot connect to the Docker daemon</td>
+              <td>Docker Desktop or the Docker service is not running.</td>
+              <td>Start Docker Desktop and wait for the engine to be ready. On Windows, confirm WSL 2 works with <code>wsl --status</code>, then retry <code>docker ps</code>.</td>
+            </tr>
+            <tr>
+              <td>Docker Desktop fails to start with <code>Wsl/Service/CreateInstance/CreateVm/ERROR_TIMEOUT</code></td>
+              <td>The WSL virtual machine did not start in time.</td>
+              <td>Quit Docker Desktop, run <code>wsl --shutdown</code> in PowerShell, start Docker Desktop again and wait for the engine. Do not delete Docker volumes or data. If it repeats, reboot Windows and confirm virtualization is enabled in BIOS.</td>
+            </tr>
+            <tr>
+              <td>Installer prints a wizard URL that does not load</td>
+              <td>The URL uses <code>WEB_URL</code> with port 3000, but nginx is published on <code>HTTP_PORT</code> (default 80).</td>
+              <td>Open <code>http://&lt;host&gt;[:HTTP_PORT]/setup?token=&lt;token&gt;</code> using the nginx port. Or set <code>HTTP_PORT</code> and <code>WEB_URL</code> to match in <code>.env</code>, then restart the stack.</td>
+            </tr>
+            <tr>
+              <td><code>Bind for 0.0.0.0:80 failed: port is already allocated</code></td>
+              <td>Another process uses port 80 (or <code>HTTP_PORT</code>).</td>
+              <td>Stop the other process, or set <code>HTTP_PORT=8080</code> and <code>WEB_URL=http://localhost:8080</code> in <code>.env</code>, then run <code>docker compose up -d</code>.</td>
+            </tr>
+            <tr>
+              <td>Containers start but stay <code>unhealthy</code></td>
+              <td>Wrong or placeholder secrets, or a dependency is still starting.</td>
+              <td>Run <code>docker compose logs --tail=200 &lt;service&gt;</code>. Replace every <code>replace-with-...</code> value in <code>.env</code>. Remember: an existing PostgreSQL volume keeps the password it was created with.</td>
+            </tr>
+            <tr>
+              <td><code>/api/v1/admin/health</code> returns 503</td>
+              <td>PostgreSQL or Redis is down.</td>
+              <td>Check <code>docker compose ps postgres redis</code> and <code>docker compose logs postgres redis</code>. Confirm <code>DATABASE_URL</code> and <code>REDIS_URL</code> match the passwords in <code>.env</code>.</td>
+            </tr>
+            <tr>
+              <td>Wizard says cannot reach the API or token is invalid</td>
+              <td>API is not healthy, wrong host/port, or the token does not match.</td>
+              <td>Verify <code>/api/v1/admin/health</code> through nginx. Read the token from <code>.setup-token</code> or from <code>SETUP_TOKEN</code> in <code>.env</code>. Do not run <code>--force</code> after the database volume exists.</td>
+            </tr>
+            <tr>
+              <td>Wizard shows <em>This platform is already installed</em> or returns <code>409 INSTALLATION_LOCKED</code></td>
+              <td>Setup already completed.</td>
+              <td>Use <code>/login</code> with the Super Admin account. Setup stays locked by design.</td>
+            </tr>
+            <tr>
+              <td>No real email arrives</td>
+              <td>The production stack uses internal Mailpit by default.</td>
+              <td>Set <code>PROD_SMTP_HOST</code>, <code>PROD_SMTP_PORT</code>, <code>SMTP_USER</code>, <code>SMTP_PASSWORD</code> and <code>PROD_SMTP_SECURE</code> in <code>.env</code>, then run <code>pnpm stack:recreate -- --no-build</code>.</td>
+            </tr>
+            <tr>
+              <td>API works, but the browser shows an old version after a deploy</td>
+              <td>Nginx still has the old API container address.</td>
+              <td>Run <code>pnpm stack:recreate</code> after API or worker changes. It recreates both containers and reloads nginx.</td>
+            </tr>
+            <tr>
+              <td>Need details for a failed request</td>
+              <td>—</td>
+              <td>Check <code>/platform/error-logs</code> and <code>/platform/monitoring</code>, or search the API logs by the <code>x-request-id</code> response header.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout danger">
+        <strong>Do not weaken checks or delete data to make errors go away</strong>
+        Fix the service or configuration first. Use <code>docker compose down</code> (without <code>-v</code>) and take a backup before any risky change.
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <h2><span class="num">11</span> Screenshot notes</h2>
+      <p class="sub">How the images in this guide were made, so you know what to expect on your host.</p>
+      <ul>
+        <li><strong>UI screenshots</strong> (sign in, wizard entry, General settings, Database, Super Admin, locked screen) were captured from the local VocalHive web build. The wizard screens use sample values from a mock API, not a live production database. Your URL, database details and summary values will be different.</li>
+        <li><strong>Terminal screenshots</strong> are example output of the documented commands. Container names, timings, token values and health latency numbers are illustrative. The real text comes from your machine.</li>
+        <li>Images are stored in <code>docs/screenshots/</code> next to this file. Keep the folder with the HTML file so the images load.</li>
+      </ul>
+
+      <h3>Files in this folder</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>File</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td><code>documentation.html</code></td><td>This step-by-step deployment guide</td></tr>
+            <tr><td><code>screenshots/</code></td><td>Images used in this guide</td></tr>
+            <tr><td><code>runbook.md</code></td><td>Install, upgrade, backup, restore, secret rotation, password reset, queue drain, incident response</td></tr>
+            <tr><td><code>architecture.md</code></td><td>Runtime shape, modules, security and observability</td></tr>
+            <tr><td><code>acceptance-checklist.md</code></td><td>Quality gate results</td></tr>
+            <tr><td><code>openapi.json</code></td><td>Generated API description</td></tr>
+            <tr><td><code>../README.md</code></td><td>Workspace overview and all scripts</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <strong>VocalHive Backend — Deployment Guide.</strong> This page is self-contained and works offline. Open it in any browser from <code>docs/documentation.html</code>. For deeper procedures, use <code>docs/runbook.md</code>.
+</footer>
+
+</body>
+</html>

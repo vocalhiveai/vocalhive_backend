@@ -1,0 +1,244 @@
+.ops-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.ops-chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 24px rgba(15, 31, 61, 0.04);
+}
+
+.ops-chart-card h3 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.ops-chart-empty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.ops-bars {
+  display: grid;
+  gap: 8px;
+}
+
+.ops-bar-row {
+  display: grid;
+  grid-template-columns: minmax(80px, 140px) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.ops-bar-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+.ops-bar-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #eef2fb;
+  overflow: hidden;
+}
+
+.ops-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.ops-bar-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.ops-columns {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 160px;
+  overflow-x: auto;
+  padding-top: 8px;
+}
+
+.ops-column {
+  display: flex;
+  flex: 1 0 26px;
+  min-width: 26px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.ops-column-bar {
+  width: 100%;
+  max-width: 22px;
+  border-radius: 6px 6px 2px 2px;
+}
+
+.ops-column-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.ops-column-label {
+  white-space: nowrap;
+}
+
+.ops-reply-box {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ops-message {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--surface);
+}
+
+.ops-message.is-internal {
+  background: #fff9ed;
+  border-color: #f5d9a8;
+}
+
+.ops-message-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.ops-message p {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ops-thread {
+  display: grid;
+  gap: 10px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ops-inline-form {
+  display: grid;
+  gap: 10px;
+}
+
+.ops-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.ops-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.ops-preview {
+  border: 1px dashed #b9c6e4;
+  border-radius: 14px;
+  padding: 16px;
+  background: linear-gradient(135deg, #f8faff, #eef4ff);
+}
+
+.ops-preview strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.ops-preview p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+}
+
+.ops-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .ops-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ops-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.ops-chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: #eef3ff;
+  color: #1b57d0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ops-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #1b57d0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ops-report-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ops-report-tabs a {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  background: var(--surface);
+}
+
+.ops-report-tabs a.is-active {
+  background: #1b57d0;
+  border-color: #1b57d0;
+  color: #fff;
+}

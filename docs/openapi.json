@@ -1,0 +1,5688 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/admin/health": {
+      "get": {
+        "operationId": "HealthController_healthcheck",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "All checks are up (or only optional checks are degraded)."
+          },
+          "503": {
+            "description": "Database or Redis is down."
+          }
+        },
+        "summary": "Dependency health for database, Redis, S3, mail and queues",
+        "tags": [
+          "Platform"
+        ]
+      }
+    },
+    "/api/v1/admin/health/live": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "API process is running."
+          }
+        },
+        "summary": "Liveness probe without dependency checks",
+        "tags": [
+          "Platform"
+        ]
+      }
+    },
+    "/api/v1/admin/overview/dashboard": {
+      "get": {
+        "operationId": "OverviewController_dashboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Dashboard KPIs, revenue and growth charts, live feed and pending actions",
+        "tags": [
+          "Overview"
+        ]
+      }
+    },
+    "/api/v1/admin/overview/analytics": {
+      "get": {
+        "operationId": "OverviewController_analytics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Platform analytics for a date range with optional previous-period compare",
+        "tags": [
+          "Overview"
+        ]
+      }
+    },
+    "/api/v1/admin/overview/activity": {
+      "get": {
+        "operationId": "OverviewController_activityFeed",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Activity feed history with filters and live counters",
+        "tags": [
+          "Overview"
+        ]
+      }
+    },
+    "/api/v1/admin/overview/health": {
+      "get": {
+        "operationId": "OverviewController_systemHealth",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Service health cards, 30-day uptime, response times and incidents",
+        "tags": [
+          "Overview"
+        ]
+      }
+    },
+    "/api/v1/admin/overview/health/run": {
+      "post": {
+        "operationId": "OverviewController_runHealthChecks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Run all health checks now, store the results and return the fresh snapshot",
+        "tags": [
+          "Overview"
+        ]
+      }
+    },
+    "/api/v1/admin/people/users": {
+      "get": {
+        "operationId": "PeopleController_listUsers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List mobile users with status and KYC filters",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/users/{id}": {
+      "get": {
+        "operationId": "PeopleController_getUser",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "User profile, KYC with signed documents, wallets, sessions and history",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/users/{id}/suspend": {
+      "post": {
+        "operationId": "PeopleController_suspendUser",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Suspend a user and queue a notification",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/users/{id}/reactivate": {
+      "post": {
+        "operationId": "PeopleController_reactivateUser",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Reactivate a suspended user and queue a notification",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/users/{id}/force-logout": {
+      "post": {
+        "operationId": "PeopleController_forceLogout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Revoke all active mobile sessions for a user",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/users/{id}/kyc/{kycId}/review": {
+      "post": {
+        "operationId": "PeopleController_reviewKyc",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Approve or reject a pending KYC submission",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creators": {
+      "get": {
+        "operationId": "PeopleController_listCreators",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List creators with verification filters and earnings sorting",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creators/{id}": {
+      "get": {
+        "operationId": "PeopleController_getCreator",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Creator profile, earnings, gift stats, payouts, tracks, audience and KYC",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creators/{id}/verify": {
+      "post": {
+        "operationId": "PeopleController_verifyCreator",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Verify a creator application",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creators/{id}/reject": {
+      "post": {
+        "operationId": "PeopleController_rejectCreator",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Reject a creator application with a reason",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creators/{id}/suspend": {
+      "post": {
+        "operationId": "PeopleController_suspendCreator",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Suspend a creator with a reason",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creators/{id}/feature": {
+      "post": {
+        "operationId": "PeopleController_featureCreator",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Feature or unfeature a creator",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creator-payouts": {
+      "get": {
+        "operationId": "PeopleController_listPayouts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List creator payouts with status filters and pending totals",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creator-payouts/{id}/approve": {
+      "post": {
+        "operationId": "PeopleController_approvePayout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Approve a creator payout (high-risk: needs step-up and reason)",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creator-payouts/{id}/hold": {
+      "post": {
+        "operationId": "PeopleController_holdPayout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Hold a creator payout (high-risk: needs step-up and reason)",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creator-payouts/{id}/mark-paid": {
+      "post": {
+        "operationId": "PeopleController_markPayoutPaid",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Mark an approved creator payout as paid (high-risk: needs step-up and reason)",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/people/creator-payouts/{id}/retry": {
+      "post": {
+        "operationId": "PeopleController_retryPayout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Retry a failed creator payout (high-risk: needs step-up and reason)",
+        "tags": [
+          "People"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/wallets/overview": {
+      "get": {
+        "operationId": "FinanceController_walletOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Wallet overview KPIs and per-product totals, flows and fees",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/wallets/users": {
+      "get": {
+        "operationId": "FinanceController_walletUsers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "User options for creating a wallet",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/wallets": {
+      "get": {
+        "operationId": "FinanceController_listWallets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List cash or coin wallets with status filters and counters",
+        "tags": [
+          "Finance"
+        ]
+      },
+      "post": {
+        "operationId": "FinanceController_createWallet",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a cash or coin wallet for a user",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/wallets/{id}": {
+      "get": {
+        "operationId": "FinanceController_getWallet",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Wallet detail with ledger pairs, holds, transactions, bills, withdrawals and audit trail",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/wallets/{id}/freeze": {
+      "post": {
+        "operationId": "FinanceController_freezeWallet",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Freeze a wallet with a reason",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/wallets/{id}/unfreeze": {
+      "post": {
+        "operationId": "FinanceController_unfreezeWallet",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Unfreeze a wallet with a reason",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/wallets/{id}/adjust": {
+      "post": {
+        "operationId": "FinanceController_adjustWallet",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Credit or debit a wallet with reason, step-up auth and a balanced journal",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/transactions": {
+      "get": {
+        "operationId": "FinanceController_listTransactions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Unified wallet transaction explorer with filters and search",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/transactions/{id}": {
+      "get": {
+        "operationId": "FinanceController_getTransaction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Transaction detail with ledger rows and idempotency key",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/bill-payments": {
+      "get": {
+        "operationId": "FinanceController_listBills",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List bill payments with service and status filters and counters",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/bill-payments/catalogue": {
+      "get": {
+        "operationId": "FinanceController_billCatalogue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Bill payment provider and product catalogue",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/bill-payments/{id}": {
+      "get": {
+        "operationId": "FinanceController_getBill",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Bill payment detail with recipient, token or receipt and provider response",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/bill-payments/{id}/retry": {
+      "post": {
+        "operationId": "FinanceController_retryBill",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Retry the provider query for a pending or failed bill",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/bill-payments/{id}/resolve": {
+      "post": {
+        "operationId": "FinanceController_resolveBill",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Mark a pending or processing bill as successful",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/bill-payments/{id}/refund": {
+      "post": {
+        "operationId": "FinanceController_refundBill",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Refund a failed bill through a wallet reversal journal (needs step-up)",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/withdrawals": {
+      "get": {
+        "operationId": "FinanceController_listWithdrawals",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List withdrawals with status filters and counters",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/withdrawals/{id}": {
+      "get": {
+        "operationId": "FinanceController_getWithdrawal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Withdrawal detail with status timeline",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/withdrawals/{id}/approve": {
+      "post": {
+        "operationId": "FinanceController_approveWithdrawal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Approve a pending withdrawal (needs step-up and reason)",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/withdrawals/{id}/reject": {
+      "post": {
+        "operationId": "FinanceController_rejectWithdrawal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Reject a pending or approved withdrawal (needs step-up and reason)",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/withdrawals/{id}/process": {
+      "post": {
+        "operationId": "FinanceController_processWithdrawal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Process an approved withdrawal and debit the wallet (needs step-up and reason)",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/withdrawals/{id}/pay": {
+      "post": {
+        "operationId": "FinanceController_payWithdrawal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Mark a processing or retrying withdrawal as paid (needs step-up and reason)",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/withdrawals/{id}/fail": {
+      "post": {
+        "operationId": "FinanceController_failWithdrawal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Mark a processing withdrawal as failed (needs step-up and reason)",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/withdrawals/{id}/retry": {
+      "post": {
+        "operationId": "FinanceController_retryWithdrawal",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Retry a failed withdrawal (needs step-up and reason)",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/gateways": {
+      "get": {
+        "operationId": "FinanceController_listGateways",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Payment gateway providers with masked keys, fees, channels and routing weights",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/gateways/{id}": {
+      "patch": {
+        "operationId": "FinanceController_updateGateway",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Enable, disable or change routing for a gateway (needs step-up)",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/gateways/{id}/test": {
+      "post": {
+        "operationId": "FinanceController_testGateway",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Test a payment gateway connection",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/gateway-events": {
+      "get": {
+        "operationId": "FinanceController_listGatewayEvents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Webhook event log with verification state and payloads",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/gateway-events/{id}/verify": {
+      "post": {
+        "operationId": "FinanceController_verifyGatewayEvent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Mark a webhook event as verified",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/gateway-events/{id}/replay": {
+      "post": {
+        "operationId": "FinanceController_replayGatewayEvent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Replay a webhook event (needs step-up and reason)",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/revenue/wallets": {
+      "get": {
+        "operationId": "FinanceController_walletRevenue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Wallet revenue KPIs, sources and daily trend",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/revenue/bill-payments": {
+      "get": {
+        "operationId": "FinanceController_billRevenue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Bill payment revenue KPIs, daily revenue, provider margins and top services",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/fee-rules": {
+      "get": {
+        "operationId": "FinanceController_feeRules",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Finance fee rules and margins",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/reconciliation": {
+      "get": {
+        "operationId": "FinanceController_reconciliationRuns",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Reconciliation and ledger-check run history",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/reconciliation/run": {
+      "post": {
+        "operationId": "FinanceController_runReconciliation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Run wallet and ledger reconciliation now",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/finance/ledger-check/run": {
+      "post": {
+        "operationId": "FinanceController_runLedgerCheck",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Run ledger invariant checks now",
+        "tags": [
+          "Finance"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/overview": {
+      "get": {
+        "operationId": "StudioController_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Vocal Studio overview KPIs, trend, model usage, queue health and flagged output",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/generations": {
+      "get": {
+        "operationId": "StudioController_listGenerations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List Vocal Studio generations with filters and counters",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/generations/{id}": {
+      "get": {
+        "operationId": "StudioController_getGeneration",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Generation detail with prompt, events, preview URL and refund state",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/generations/{id}/retry": {
+      "post": {
+        "operationId": "StudioController_retryGeneration",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Retry a failed generation through the provider adapter and refund captured coins on failure",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/generations/{id}/flag": {
+      "post": {
+        "operationId": "StudioController_flagGeneration",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Flag or unflag a generation output",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/generations/{id}/remove": {
+      "post": {
+        "operationId": "StudioController_removeGeneration",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Remove a generation output and mark it cancelled",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/generations/{id}/refund": {
+      "post": {
+        "operationId": "StudioController_refundGeneration",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Refund a generation coin cost through the finance ledger (needs step-up)",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/providers": {
+      "get": {
+        "operationId": "StudioController_listProviders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List AI providers with masked keys, metrics and model catalogue",
+        "tags": [
+          "Vocal Studio"
+        ]
+      },
+      "post": {
+        "operationId": "StudioController_createProvider",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Add an AI provider (needs step-up; starts disabled)",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/providers/{id}": {
+      "patch": {
+        "operationId": "StudioController_updateProvider",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update provider status, routing weight, key or base URL (needs step-up)",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/providers/{id}/test": {
+      "post": {
+        "operationId": "StudioController_testProvider",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Test an AI provider connection through the provider adapter",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/pricing": {
+      "get": {
+        "operationId": "StudioController_pricing",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Model catalogue, V-Coin prices and coin-to-currency reference rate",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/pricing/{key}": {
+      "patch": {
+        "operationId": "StudioController_updatePricing",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Change a Studio V-Coin price",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/models/{id}": {
+      "patch": {
+        "operationId": "StudioController_updateModel",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Enable or disable a Studio model",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/voice-profiles": {
+      "get": {
+        "operationId": "StudioController_listVoiceProfiles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List voice profiles with owner, consent state and status",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/voice-profiles/{id}/remove": {
+      "post": {
+        "operationId": "StudioController_removeVoiceProfile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Soft-delete a voice profile with a reason",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/quotas": {
+      "get": {
+        "operationId": "StudioController_quotas",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Usage quotas with spending and provider alerts",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/quotas/{id}": {
+      "patch": {
+        "operationId": "StudioController_updateQuota",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update per-user or global Studio limits",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/music-videos": {
+      "get": {
+        "operationId": "StudioController_listVideos",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List music videos with processing, published and reported views",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/music-videos/{id}": {
+      "get": {
+        "operationId": "StudioController_getVideo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Music video detail with signed preview URL",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/music-videos/{id}/publish": {
+      "post": {
+        "operationId": "StudioController_publishVideo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Publish a completed music video",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/music-videos/{id}/reject": {
+      "post": {
+        "operationId": "StudioController_rejectVideo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Reject a music video with a reason",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/music-videos/{id}/retry": {
+      "post": {
+        "operationId": "StudioController_retryVideo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Retry music video processing through the provider adapter",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/studio/music-videos/{id}/remove": {
+      "post": {
+        "operationId": "StudioController_removeVideo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Soft-delete a music video with a reason",
+        "tags": [
+          "Vocal Studio"
+        ]
+      }
+    },
+    "/api/v1/admin/library/stats": {
+      "get": {
+        "operationId": "LibraryController_stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Music Library KPI counters",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/tracks": {
+      "get": {
+        "operationId": "LibraryController_listTracks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List tracks with filters and sort options",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/tracks/{id}": {
+      "patch": {
+        "operationId": "LibraryController_updateTrack",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Edit track metadata, status or featured flag",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/tracks/{id}/unpublish": {
+      "post": {
+        "operationId": "LibraryController_unpublishTrack",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Unpublish a track",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/tracks/{id}/takedown": {
+      "post": {
+        "operationId": "LibraryController_takedownTrack",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Start a takedown request for a track",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/albums": {
+      "get": {
+        "operationId": "LibraryController_listAlbums",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List albums with owner and track counts",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/albums/{id}": {
+      "patch": {
+        "operationId": "LibraryController_updateAlbum",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Edit album metadata or status",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/genres": {
+      "get": {
+        "operationId": "LibraryController_listGenres",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List genres with track counts",
+        "tags": [
+          "Music Library"
+        ]
+      },
+      "post": {
+        "operationId": "LibraryController_createGenre",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a genre",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/genres/{id}": {
+      "patch": {
+        "operationId": "LibraryController_updateGenre",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Rename, enable or disable a genre",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/rights": {
+      "get": {
+        "operationId": "LibraryController_listRights",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List track rights with ownership and verification",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/rights/{id}": {
+      "patch": {
+        "operationId": "LibraryController_updateRight",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Verify rights or edit ownership percentage and rights type",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/playlists": {
+      "get": {
+        "operationId": "LibraryController_listPlaylists",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List playlists with owner and track count",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/library/playlists/{id}": {
+      "patch": {
+        "operationId": "LibraryController_updatePlaylist",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Rename or change visibility of a playlist",
+        "tags": [
+          "Music Library"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/stats": {
+      "get": {
+        "operationId": "DistributionController_stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Distribution KPI counters",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/releases": {
+      "get": {
+        "operationId": "DistributionController_listReleases",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List distribution releases with delivery progress",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/releases/{id}": {
+      "get": {
+        "operationId": "DistributionController_getRelease",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Release detail with profile, tracks, stores, deliveries, fees, royalties and history",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/releases/{id}/approve": {
+      "post": {
+        "operationId": "DistributionController_approveRelease",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Approve a submitted release",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/releases/{id}/reject": {
+      "post": {
+        "operationId": "DistributionController_rejectRelease",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Reject a release with a reason",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/releases/{id}/resubmit": {
+      "post": {
+        "operationId": "DistributionController_resubmitRelease",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Resubmit a rejected release",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/releases/{id}/refund-fee": {
+      "post": {
+        "operationId": "DistributionController_refundReleaseFee",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Refund a release distribution fee through the finance ledger (needs step-up)",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/deliveries": {
+      "get": {
+        "operationId": "DistributionController_listDeliveries",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List per-store deliveries with filters",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/deliveries/{id}/retry": {
+      "post": {
+        "operationId": "DistributionController_retryDelivery",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Retry a store delivery and advance release status when all stores are delivered",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/stores": {
+      "get": {
+        "operationId": "DistributionController_listStores",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List stores with enabled flag, lead time and delivery counts",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/stores/{id}": {
+      "patch": {
+        "operationId": "DistributionController_updateStore",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Enable or disable a store or change its lead time",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/royalties": {
+      "get": {
+        "operationId": "DistributionController_listRoyalties",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List royalty statements with filters",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/royalties/{id}/pay": {
+      "post": {
+        "operationId": "DistributionController_payRoyalty",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Mark a royalty statement paid (needs step-up)",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/splits": {
+      "get": {
+        "operationId": "DistributionController_listSplits",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List royalty splits",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/splits/{id}/approve": {
+      "post": {
+        "operationId": "DistributionController_approveSplit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Approve a pending royalty split",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/takedowns": {
+      "get": {
+        "operationId": "DistributionController_listTakedowns",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List takedown requests",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/takedowns/{id}/approve": {
+      "post": {
+        "operationId": "DistributionController_approveTakedown",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Approve a takedown request and take down the release or track",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/takedowns/{id}/reject": {
+      "post": {
+        "operationId": "DistributionController_rejectTakedown",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Reject a takedown request",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/distribution/history": {
+      "get": {
+        "operationId": "DistributionController_history",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Distribution status event history and fee history",
+        "tags": [
+          "Distribution"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/stats": {
+      "get": {
+        "operationId": "ModerationController_stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Moderation queue KPIs",
+        "tags": [
+          "Content Moderation"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/cases": {
+      "get": {
+        "operationId": "ModerationController_listCases",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List moderation cases with filters and content preview",
+        "tags": [
+          "Content Moderation"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/cases/{id}": {
+      "get": {
+        "operationId": "ModerationController_getCase",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Moderation case detail with reports and action history",
+        "tags": [
+          "Content Moderation"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/cases/{id}/action": {
+      "post": {
+        "operationId": "ModerationController_act",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Apply a moderation decision and queue a notification",
+        "tags": [
+          "Content Moderation"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/bulk": {
+      "post": {
+        "operationId": "ModerationController_bulk",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Apply the same decision to up to 50 moderation cases",
+        "tags": [
+          "Content Moderation"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/overview": {
+      "get": {
+        "operationId": "MixhiveController_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/jobs": {
+      "get": {
+        "operationId": "MixhiveController_listJobs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/jobs/{id}/retry": {
+      "post": {
+        "operationId": "MixhiveController_retryJob",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/jobs/{id}/cancel": {
+      "post": {
+        "operationId": "MixhiveController_cancelJob",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/presets": {
+      "get": {
+        "operationId": "MixhiveController_listPresets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      },
+      "post": {
+        "operationId": "MixhiveController_createPreset",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/presets/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updatePreset",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/reports": {
+      "get": {
+        "operationId": "MixhiveController_reports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/applications": {
+      "get": {
+        "operationId": "MixhiveController_listApplications",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/applications/{id}/approve": {
+      "post": {
+        "operationId": "MixhiveController_approveApplication",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/applications/{id}/reject": {
+      "post": {
+        "operationId": "MixhiveController_rejectApplication",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/applications/{id}/request-info": {
+      "post": {
+        "operationId": "MixhiveController_requestApplicationInfo",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/applications/{id}/reopen": {
+      "post": {
+        "operationId": "MixhiveController_reopenApplication",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/profiles": {
+      "get": {
+        "operationId": "MixhiveController_listDjProfiles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/profiles/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updateDjProfile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/availability": {
+      "get": {
+        "operationId": "MixhiveController_listAvailability",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      },
+      "post": {
+        "operationId": "MixhiveController_createAvailabilityRule",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/availability/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updateAvailabilityRule",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/reviews": {
+      "get": {
+        "operationId": "MixhiveController_listDjReviews",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/reviews/{id}/moderate": {
+      "post": {
+        "operationId": "MixhiveController_moderateDjReview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/djs/analytics": {
+      "get": {
+        "operationId": "MixhiveController_djAnalytics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/bookings": {
+      "get": {
+        "operationId": "MixhiveController_listBookings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/bookings/pricing": {
+      "get": {
+        "operationId": "MixhiveController_bookingPricing",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/bookings/pricing/{key}": {
+      "patch": {
+        "operationId": "MixhiveController_updateBookingPricing",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/bookings/{id}": {
+      "get": {
+        "operationId": "MixhiveController_bookingDetail",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/bookings/{id}/cancel": {
+      "post": {
+        "operationId": "MixhiveController_cancelBooking",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/bookings/{id}/resolve-dispute": {
+      "post": {
+        "operationId": "MixhiveController_resolveBookingDispute",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/bookings/{id}/refund": {
+      "post": {
+        "operationId": "MixhiveController_refundBooking",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/bookings/{id}/release-earnings": {
+      "post": {
+        "operationId": "MixhiveController_releaseBookingEarnings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows": {
+      "get": {
+        "operationId": "MixhiveController_listShows",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows/reports": {
+      "get": {
+        "operationId": "MixhiveController_showReports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows/song-requests": {
+      "get": {
+        "operationId": "MixhiveController_listSongRequests",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows/song-requests/{id}/status": {
+      "post": {
+        "operationId": "MixhiveController_updateSongRequest",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows/{id}/end": {
+      "post": {
+        "operationId": "MixhiveController_endShow",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows/stage/sessions": {
+      "get": {
+        "operationId": "MixhiveController_listStageSessions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows/stage/sessions/{id}/action": {
+      "post": {
+        "operationId": "MixhiveController_stageSessionAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows/stage/receivers": {
+      "get": {
+        "operationId": "MixhiveController_listReceivers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows/stage/receivers/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updateReceiver",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows/stage/physical-events": {
+      "get": {
+        "operationId": "MixhiveController_listPhysicalEvents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/live-shows/stage/physical-events/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updatePhysicalEvent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/battles": {
+      "get": {
+        "operationId": "MixhiveController_listBattles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      },
+      "post": {
+        "operationId": "MixhiveController_createBattle",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/battles/leaderboard": {
+      "get": {
+        "operationId": "MixhiveController_battleLeaderboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/battles/votes": {
+      "get": {
+        "operationId": "MixhiveController_listBattleVotes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/battles/collaborations": {
+      "get": {
+        "operationId": "MixhiveController_listCollaborations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      },
+      "post": {
+        "operationId": "MixhiveController_createCollaboration",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/battles/collaborations/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updateCollaboration",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/battles/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updateBattle",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/battles/{id}/start": {
+      "post": {
+        "operationId": "MixhiveController_startBattle",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/battles/{id}/close-voting": {
+      "post": {
+        "operationId": "MixhiveController_closeBattleVoting",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/battles/{id}/publish-results": {
+      "post": {
+        "operationId": "MixhiveController_publishBattleResults",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/battles/{id}/cancel": {
+      "post": {
+        "operationId": "MixhiveController_cancelBattle",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/academy/courses": {
+      "get": {
+        "operationId": "MixhiveController_listCourses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      },
+      "post": {
+        "operationId": "MixhiveController_createCourse",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/academy/courses/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updateCourse",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/academy/courses/{id}/publish": {
+      "post": {
+        "operationId": "MixhiveController_publishCourse",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/academy/courses/{id}/archive": {
+      "post": {
+        "operationId": "MixhiveController_archiveCourse",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/academy/courses/{id}/lessons": {
+      "post": {
+        "operationId": "MixhiveController_createLesson",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/academy/enrolments": {
+      "get": {
+        "operationId": "MixhiveController_listEnrolments",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/academy/quiz-attempts": {
+      "get": {
+        "operationId": "MixhiveController_listQuizAttempts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/academy/certificates": {
+      "get": {
+        "operationId": "MixhiveController_listCertificates",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/academy/certificates/verify": {
+      "post": {
+        "operationId": "MixhiveController_verifyCertificate",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/academy/certificates/{id}/retake": {
+      "post": {
+        "operationId": "MixhiveController_retakeCertificate",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/marketplace/products": {
+      "get": {
+        "operationId": "MixhiveController_listProducts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/marketplace/products/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updateProduct",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/marketplace/orders": {
+      "get": {
+        "operationId": "MixhiveController_listOrders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/marketplace/orders/{id}/status": {
+      "patch": {
+        "operationId": "MixhiveController_updateOrderStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/marketplace/orders/{id}/refund": {
+      "post": {
+        "operationId": "MixhiveController_refundOrder",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/marketplace/orders/{id}/resolve-dispute": {
+      "post": {
+        "operationId": "MixhiveController_resolveOrderDispute",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/marketplace/sellers": {
+      "get": {
+        "operationId": "MixhiveController_listSellers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/marketplace/sellers/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updateSeller",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/marketplace/payouts": {
+      "get": {
+        "operationId": "MixhiveController_listPayouts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/marketplace/sellers/{id}/payout": {
+      "post": {
+        "operationId": "MixhiveController_releaseSellerPayout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/business/profiles": {
+      "get": {
+        "operationId": "MixhiveController_listBusinessProfiles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/business/profiles/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updateBusinessProfile",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/business/events": {
+      "get": {
+        "operationId": "MixhiveController_listCorporateEvents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      },
+      "post": {
+        "operationId": "MixhiveController_createCorporateEvent",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/business/events/{id}": {
+      "patch": {
+        "operationId": "MixhiveController_updateCorporateEvent",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/business/invoices": {
+      "get": {
+        "operationId": "MixhiveController_listInvoices",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      },
+      "post": {
+        "operationId": "MixhiveController_createInvoice",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/business/invoices/{id}/issue": {
+      "post": {
+        "operationId": "MixhiveController_issueInvoice",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/business/invoices/{id}/mark-paid": {
+      "post": {
+        "operationId": "MixhiveController_markInvoicePaid",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/business/invoices/{id}/void": {
+      "post": {
+        "operationId": "MixhiveController_voidInvoice",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/rescue": {
+      "get": {
+        "operationId": "MixhiveController_listRescue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/rescue/candidates": {
+      "get": {
+        "operationId": "MixhiveController_listRescueCandidates",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/rescue/reviews": {
+      "get": {
+        "operationId": "MixhiveController_listRescueReviews",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/rescue/reviews/{id}/moderate": {
+      "post": {
+        "operationId": "MixhiveController_moderateRescueReview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/rescue/{id}/assign": {
+      "post": {
+        "operationId": "MixhiveController_assignRescue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/mixhive/rescue/{id}/status": {
+      "patch": {
+        "operationId": "MixhiveController_updateRescueStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Mixhive"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/gifts/overview": {
+      "get": {
+        "operationId": "EngagementController_giftsOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/gifts/categories": {
+      "get": {
+        "operationId": "EngagementController_giftCategories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/gifts/categories/{id}": {
+      "patch": {
+        "operationId": "EngagementController_updateGiftCategory",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/gifts": {
+      "get": {
+        "operationId": "EngagementController_listGifts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      },
+      "post": {
+        "operationId": "EngagementController_createGift",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/gifts/{id}": {
+      "patch": {
+        "operationId": "EngagementController_updateGift",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/gifts/{id}/clone": {
+      "post": {
+        "operationId": "EngagementController_cloneGift",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/gifts/transactions": {
+      "get": {
+        "operationId": "EngagementController_listGiftTransactions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/gifts/transactions/{id}/flag": {
+      "post": {
+        "operationId": "EngagementController_flagGiftTransaction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/gifts/transactions/{id}/refund": {
+      "post": {
+        "operationId": "EngagementController_refundGiftTransaction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/livestreams/overview": {
+      "get": {
+        "operationId": "EngagementController_livestreamsOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/livestreams": {
+      "get": {
+        "operationId": "EngagementController_listLivestreams",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/livestreams/reports": {
+      "get": {
+        "operationId": "EngagementController_listLivestreamReports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/livestreams/reports/{id}/action": {
+      "post": {
+        "operationId": "EngagementController_livestreamReportAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/livestreams/{id}/end": {
+      "post": {
+        "operationId": "EngagementController_endLivestream",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/livestreams/{id}/feature": {
+      "post": {
+        "operationId": "EngagementController_featureLivestream",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/livestreams/{id}/suspend-host": {
+      "post": {
+        "operationId": "EngagementController_suspendLivestreamHost",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/overview": {
+      "get": {
+        "operationId": "EngagementController_messagingOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/conversations": {
+      "get": {
+        "operationId": "EngagementController_listConversations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/conversations/{id}": {
+      "get": {
+        "operationId": "EngagementController_conversationDetail",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/conversations/{id}/action": {
+      "post": {
+        "operationId": "EngagementController_conversationAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/groups": {
+      "get": {
+        "operationId": "EngagementController_listGroups",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/groups/{id}": {
+      "patch": {
+        "operationId": "EngagementController_updateGroup",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/comments": {
+      "get": {
+        "operationId": "EngagementController_listComments",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/comments/{id}/moderate": {
+      "post": {
+        "operationId": "EngagementController_moderateComment",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/reports": {
+      "get": {
+        "operationId": "EngagementController_listSocialReports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/reports/{id}/action": {
+      "post": {
+        "operationId": "EngagementController_socialReportAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/blocks": {
+      "get": {
+        "operationId": "EngagementController_listBlocks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/messaging/blocks/{id}": {
+      "delete": {
+        "operationId": "EngagementController_removeBlock",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/overview": {
+      "get": {
+        "operationId": "EngagementController_contestsOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests": {
+      "get": {
+        "operationId": "EngagementController_listContests",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      },
+      "post": {
+        "operationId": "EngagementController_createContest",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/registrations": {
+      "get": {
+        "operationId": "EngagementController_listRegistrations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/registrations/{id}/action": {
+      "post": {
+        "operationId": "EngagementController_registrationAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/rounds": {
+      "get": {
+        "operationId": "EngagementController_listRounds",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/rounds/{id}": {
+      "patch": {
+        "operationId": "EngagementController_updateRound",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/submissions": {
+      "get": {
+        "operationId": "EngagementController_listSubmissions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/submissions/{id}/action": {
+      "post": {
+        "operationId": "EngagementController_submissionAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/votes": {
+      "get": {
+        "operationId": "EngagementController_listVotes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/{id}/voting/check": {
+      "post": {
+        "operationId": "EngagementController_checkVotingAnomalies",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/{id}/votes/eligibility": {
+      "post": {
+        "operationId": "EngagementController_checkVoteEligibility",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/leaderboard": {
+      "get": {
+        "operationId": "EngagementController_leaderboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/{id}/leaderboard/publish": {
+      "post": {
+        "operationId": "EngagementController_publishLeaderboard",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/prizes": {
+      "get": {
+        "operationId": "EngagementController_listPrizes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/prizes/{id}/payout": {
+      "post": {
+        "operationId": "EngagementController_prizePayout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/reports": {
+      "get": {
+        "operationId": "EngagementController_contestReports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/{id}": {
+      "get": {
+        "operationId": "EngagementController_contestDetail",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      },
+      "patch": {
+        "operationId": "EngagementController_updateContest",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/vr-contests/{id}/action": {
+      "post": {
+        "operationId": "EngagementController_contestAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/judges/overview": {
+      "get": {
+        "operationId": "EngagementController_judgesOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/judges": {
+      "get": {
+        "operationId": "EngagementController_listJudges",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      },
+      "post": {
+        "operationId": "EngagementController_inviteJudge",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/judges/export": {
+      "get": {
+        "operationId": "EngagementController_exportJudges",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/judges/assignments": {
+      "get": {
+        "operationId": "EngagementController_listAssignments",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      },
+      "post": {
+        "operationId": "EngagementController_createAssignment",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/judges/assignments/{id}/remove": {
+      "post": {
+        "operationId": "EngagementController_removeAssignment",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/judges/scores": {
+      "get": {
+        "operationId": "EngagementController_listScores",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/judges/scores/{id}/audit": {
+      "post": {
+        "operationId": "EngagementController_auditScore",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/judges/conflicts": {
+      "get": {
+        "operationId": "EngagementController_listConflicts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      },
+      "post": {
+        "operationId": "EngagementController_createConflict",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/judges/conflicts/{id}/resolve": {
+      "post": {
+        "operationId": "EngagementController_resolveConflict",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/engagement/judges/{id}": {
+      "patch": {
+        "operationId": "EngagementController_updateJudge",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Engagement"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/overview": {
+      "get": {
+        "operationId": "OperationsController_subscriptionsOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/plans": {
+      "get": {
+        "operationId": "OperationsController_listPlans",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      },
+      "post": {
+        "operationId": "OperationsController_createPlan",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/plans/{id}": {
+      "patch": {
+        "operationId": "OperationsController_updatePlan",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/plans/{id}/action": {
+      "post": {
+        "operationId": "OperationsController_planAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/subscribers": {
+      "get": {
+        "operationId": "OperationsController_listSubscribers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/subscribers/{id}/action": {
+      "post": {
+        "operationId": "OperationsController_subscriberAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/subscribers/{id}/refund": {
+      "post": {
+        "operationId": "OperationsController_refundSubscriber",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/coupons": {
+      "get": {
+        "operationId": "OperationsController_listCoupons",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      },
+      "post": {
+        "operationId": "OperationsController_createCoupon",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/coupons/{id}": {
+      "patch": {
+        "operationId": "OperationsController_updateCoupon",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/billing-events": {
+      "get": {
+        "operationId": "OperationsController_listBillingEvents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/subscriptions/analytics": {
+      "get": {
+        "operationId": "OperationsController_subscriptionAnalytics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/notifications/overview": {
+      "get": {
+        "operationId": "OperationsController_notificationsOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/notifications/campaigns": {
+      "get": {
+        "operationId": "OperationsController_listCampaigns",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      },
+      "post": {
+        "operationId": "OperationsController_createCampaign",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/notifications/campaigns/{id}/action": {
+      "post": {
+        "operationId": "OperationsController_campaignAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/notifications/test": {
+      "post": {
+        "operationId": "OperationsController_testNotification",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/notifications/templates": {
+      "get": {
+        "operationId": "OperationsController_listTemplates",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      },
+      "post": {
+        "operationId": "OperationsController_createTemplate",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/notifications/templates/{id}": {
+      "patch": {
+        "operationId": "OperationsController_updateTemplate",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/notifications/deliveries": {
+      "get": {
+        "operationId": "OperationsController_listDeliveries",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/notifications/deliveries/{id}/retry": {
+      "post": {
+        "operationId": "OperationsController_retryDelivery",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/support/overview": {
+      "get": {
+        "operationId": "OperationsController_supportOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/support/canned-replies": {
+      "get": {
+        "operationId": "OperationsController_listCannedReplies",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      },
+      "post": {
+        "operationId": "OperationsController_createCannedReply",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/support/canned-replies/{id}": {
+      "patch": {
+        "operationId": "OperationsController_updateCannedReply",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/support/help-articles": {
+      "get": {
+        "operationId": "OperationsController_listHelpArticles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      },
+      "post": {
+        "operationId": "OperationsController_createHelpArticle",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/support/help-articles/{id}": {
+      "patch": {
+        "operationId": "OperationsController_updateHelpArticle",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/support/tickets": {
+      "get": {
+        "operationId": "OperationsController_listTickets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/support/tickets/{id}": {
+      "get": {
+        "operationId": "OperationsController_ticketDetail",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      },
+      "patch": {
+        "operationId": "OperationsController_updateTicket",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/support/tickets/{id}/reply": {
+      "post": {
+        "operationId": "OperationsController_replyTicket",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/disputes/overview": {
+      "get": {
+        "operationId": "OperationsController_disputesOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/disputes": {
+      "get": {
+        "operationId": "OperationsController_listDisputes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/disputes/{id}": {
+      "get": {
+        "operationId": "OperationsController_disputeDetail",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/disputes/{id}/messages": {
+      "post": {
+        "operationId": "OperationsController_disputeMessage",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/disputes/{id}/action": {
+      "post": {
+        "operationId": "OperationsController_disputeAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/operations/disputes/{id}/decision": {
+      "post": {
+        "operationId": "OperationsController_disputeDecision",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Operations"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/definitions": {
+      "get": {
+        "operationId": "ReportsController_definitions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/exports": {
+      "get": {
+        "operationId": "ReportsController_listExports",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/exports/{id}/download": {
+      "get": {
+        "operationId": "ReportsController_downloadExport",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/schedules": {
+      "get": {
+        "operationId": "ReportsController_listSchedules",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      },
+      "post": {
+        "operationId": "ReportsController_createSchedule",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/schedules/{id}": {
+      "patch": {
+        "operationId": "ReportsController_updateSchedule",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/{key}/export": {
+      "post": {
+        "operationId": "ReportsController_createExport",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/api/v1/admin/reports/{key}": {
+      "get": {
+        "operationId": "ReportsController_report",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/settings": {
+      "get": {
+        "operationId": "GovernanceController_getSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "System settings by category, feature flags and 2FA policy",
+        "tags": [
+          "Governance"
+        ]
+      },
+      "patch": {
+        "operationId": "GovernanceController_updateSettings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update one settings category (step-up required, cached in Redis)",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/feature-flags/{key}": {
+      "patch": {
+        "operationId": "GovernanceController_updateFeatureFlag",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Enable or disable a feature flag (step-up required)",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/settings/branding-asset": {
+      "post": {
+        "operationId": "GovernanceController_uploadBrandingAsset",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Upload a logo or favicon to local S3 storage and update branding",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/security/overview": {
+      "get": {
+        "operationId": "GovernanceController_securityOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Security overview, recent security events, 2FA coverage and role options",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/security/sessions": {
+      "get": {
+        "operationId": "GovernanceController_listSessions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List admin sessions with active/revoked filter and search",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/security/sessions/{id}/revoke": {
+      "post": {
+        "operationId": "GovernanceController_revokeSession",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Revoke an admin session (step-up required)",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/security/login-attempts": {
+      "get": {
+        "operationId": "GovernanceController_listLoginAttempts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List admin login attempts with success/failed filter and search",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/security/ip-allowlist": {
+      "get": {
+        "operationId": "GovernanceController_listIpAllowlist",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List IP allowlist rules",
+        "tags": [
+          "Governance"
+        ]
+      },
+      "post": {
+        "operationId": "GovernanceController_createIpAllowlist",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Add an IP allowlist rule (step-up required)",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/security/ip-allowlist/{id}": {
+      "patch": {
+        "operationId": "GovernanceController_updateIpAllowlist",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update an IP allowlist rule (step-up required)",
+        "tags": [
+          "Governance"
+        ]
+      },
+      "delete": {
+        "operationId": "GovernanceController_deleteIpAllowlist",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Delete an IP allowlist rule (step-up required)",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/security/2fa-policy": {
+      "patch": {
+        "operationId": "GovernanceController_updateTwoFactorPolicy",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update the 2FA enforcement policy (step-up required)",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/monitoring": {
+      "get": {
+        "operationId": "GovernanceController_monitoringOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Live services, BullMQ queues, database, Redis and incident snapshot",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/monitoring/queues/{queue}/jobs": {
+      "get": {
+        "operationId": "GovernanceController_queueJobs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List jobs in one queue state (failed, completed, delayed, active, waiting)",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/monitoring/queues/{queue}/action": {
+      "post": {
+        "operationId": "GovernanceController_queueAction",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Retry one failed job or drain failed jobs from a queue",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/monitoring/incidents": {
+      "post": {
+        "operationId": "GovernanceController_createIncident",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Open a new incident",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/monitoring/incidents/{id}": {
+      "patch": {
+        "operationId": "GovernanceController_updateIncident",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update an incident status (open, monitoring, resolved)",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/errors/issues": {
+      "get": {
+        "operationId": "GovernanceController_listErrorIssues",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List grouped error issues from Sentry or the local error_issues store",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/errors/issues/{id}": {
+      "get": {
+        "operationId": "GovernanceController_getErrorIssue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Error issue detail with recent events and stack traces",
+        "tags": [
+          "Governance"
+        ]
+      },
+      "patch": {
+        "operationId": "GovernanceController_updateErrorIssue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update error issue status or assignee",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/errors/events": {
+      "get": {
+        "operationId": "GovernanceController_listErrorEvents",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List error events with stack traces and request IDs",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/errors/alert-rules": {
+      "get": {
+        "operationId": "GovernanceController_listAlertRules",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List error alert rules",
+        "tags": [
+          "Governance"
+        ]
+      },
+      "post": {
+        "operationId": "GovernanceController_createAlertRule",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create an error alert rule",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/governance/errors/alert-rules/{id}": {
+      "patch": {
+        "operationId": "GovernanceController_updateAlertRule",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Update an error alert rule",
+        "tags": [
+          "Governance"
+        ]
+      },
+      "delete": {
+        "operationId": "GovernanceController_deleteAlertRule",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Delete an error alert rule",
+        "tags": [
+          "Governance"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Admin login (sets httpOnly session cookies and returns tokens)",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Rotate a refresh token; reuse of an old token revokes the token family",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Logout the current admin session and clear cookies",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Current admin profile, roles and permissions",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/sessions": {
+      "get": {
+        "operationId": "AuthController_sessions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List sessions for the current admin",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/sessions/{id}": {
+      "delete": {
+        "operationId": "AuthController_revokeSession",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Revoke one of the current admin sessions",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/2fa/setup": {
+      "post": {
+        "operationId": "AuthController_setupTwoFactor",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Generate a TOTP secret and otpauth URL for two-factor setup",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/2fa/verify": {
+      "post": {
+        "operationId": "AuthController_verifyTwoFactor",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Verify a TOTP code, enable two-factor auth and return recovery codes once",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/2fa/disable": {
+      "post": {
+        "operationId": "AuthController_disableTwoFactor",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Disable two-factor auth after re-entering the admin password",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/auth/step-up": {
+      "post": {
+        "operationId": "AuthController_stepUp",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Get a 5-minute X-Step-Up-Token after re-entering password or TOTP",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/invitations": {
+      "get": {
+        "operationId": "AdminsController_listInvitations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List admin invitations",
+        "tags": [
+          "IAM"
+        ]
+      },
+      "post": {
+        "operationId": "AdminsController_invite",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Invite an admin user with a role (high-risk: needs step-up)",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/invitations/accept": {
+      "post": {
+        "operationId": "AdminsController_acceptInvitation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Accept an invitation and create the admin account",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/invitations/{id}/resend": {
+      "post": {
+        "operationId": "AdminsController_resendInvitation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Rotate the token and extend a pending invitation",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/invitations/{id}/revoke": {
+      "post": {
+        "operationId": "AdminsController_revokeInvitation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Revoke a pending invitation",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins": {
+      "get": {
+        "operationId": "AdminsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List admin users",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}": {
+      "get": {
+        "operationId": "AdminsController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Admin user detail with roles and recent login attempts",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}/activity": {
+      "get": {
+        "operationId": "AdminsController_activity",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Audit activity for an admin user",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}/role": {
+      "patch": {
+        "operationId": "AdminsController_updateRole",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Change an admin user role (high-risk)",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}/sessions": {
+      "get": {
+        "operationId": "AdminsController_sessions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List sessions for an admin user",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}/revoke-sessions": {
+      "post": {
+        "operationId": "AdminsController_revokeSessions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Force logout an admin user by revoking all their sessions (high-risk)",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}/status": {
+      "patch": {
+        "operationId": "AdminsController_updateStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Suspend or reactivate an admin user (high-risk)",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/admins/{id}/unlock": {
+      "post": {
+        "operationId": "AdminsController_unlock",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Clear login lockout for an admin user",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/roles": {
+      "get": {
+        "operationId": "RolesController_listRoles",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List roles with their permission keys and user counts",
+        "tags": [
+          "IAM"
+        ]
+      },
+      "post": {
+        "operationId": "RolesController_createRole",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Create a custom role with permissions (high-risk)",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/roles/access-review": {
+      "get": {
+        "operationId": "RolesController_accessReview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "High-risk permissions, privileged admins and unused roles",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/permissions": {
+      "get": {
+        "operationId": "RolesController_listPermissions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "List the permission catalog and role-permission matrix entries",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/roles/{id}": {
+      "patch": {
+        "operationId": "RolesController_updateRole",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Rename or change permissions of a custom role (high-risk)",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/audit-logs": {
+      "get": {
+        "operationId": "AuditController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Query audit logs with filters (actor, action, module, target, date range)",
+        "tags": [
+          "IAM"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/status": {
+      "get": {
+        "operationId": "SetupController_status",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Setup requirements and completed steps",
+        "tags": [
+          "Setup"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/general": {
+      "post": {
+        "operationId": "SetupController_general",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Save platform identity and branding",
+        "tags": [
+          "Setup"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/database/test": {
+      "post": {
+        "operationId": "SetupController_databaseTest",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Test PostgreSQL connectivity and migration state",
+        "tags": [
+          "Setup"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/database/migrate": {
+      "post": {
+        "operationId": "SetupController_databaseMigrate",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Run pending database migrations",
+        "tags": [
+          "Setup"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/cache/test": {
+      "post": {
+        "operationId": "SetupController_cacheTest",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Test Redis and queue registration",
+        "tags": [
+          "Setup"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/storage/init": {
+      "post": {
+        "operationId": "SetupController_storageInit",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Create storage buckets",
+        "tags": [
+          "Setup"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/storage/test": {
+      "post": {
+        "operationId": "SetupController_storageTest",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Write, read and delete a storage test object",
+        "tags": [
+          "Setup"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/admin-account": {
+      "post": {
+        "operationId": "SetupController_adminAccount",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Create the first Super Admin account",
+        "tags": [
+          "Setup"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/integrations": {
+      "post": {
+        "operationId": "SetupController_integrations",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Save integration secrets (encrypted) and non-secret config",
+        "tags": [
+          "Setup"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/demo-data": {
+      "post": {
+        "operationId": "SetupController_demoData",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Seed reference data",
+        "tags": [
+          "Setup"
+        ]
+      }
+    },
+    "/api/v1/admin/setup/complete": {
+      "post": {
+        "operationId": "SetupController_complete",
+        "parameters": [
+          {
+            "name": "x-setup-token",
+            "in": "header",
+            "description": "One-time setup token from the installer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Finish installation, lock setup and rotate the setup token",
+        "tags": [
+          "Setup"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "VocalHive Super Admin API",
+    "description": "Admin console API (build.md section 9.5). Errors use { error: { code, message, details, requestId } }. Mutating admin routes write audit_logs and high-risk actions need X-Step-Up-Token.",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "access-token": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      },
+      "step-up-token": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Step-Up-Token"
+      },
+      "setup-token": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Setup-Token"
+      }
+    },
+    "schemas": {}
+  }
+}

@@ -1,0 +1,15 @@
+# Keep the build context small and never send secrets or host build output to the daemon.
+# Patterns with ** cover every workspace folder, including the root-level matches.
+**/node_modules
+**/dist
+**/.next
+**/out
+**/.turbo
+**/coverage
+.git
+.env
+.env.*
+!.env.example
+infra/nginx/certs
+*.log
+*.tsbuildinfo

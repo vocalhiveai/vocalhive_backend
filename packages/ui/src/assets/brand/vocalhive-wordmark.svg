@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 36" role="img" aria-label="VocalHive wordmark">
+  <text
+    x="2"
+    y="26"
+    font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"
+    font-size="26"
+    font-weight="700"
+    letter-spacing="-0.4"
+  >
+    <tspan fill="#0f1f3d">Vocal</tspan><tspan fill="#ff7a00">hive</tspan>
+  </text>
+</svg>

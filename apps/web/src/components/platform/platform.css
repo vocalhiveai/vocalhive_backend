@@ -1,0 +1,278 @@
+.pf-page {
+  display: grid;
+  gap: 16px;
+}
+
+.pf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.pf-toolbar .pp-field {
+  min-width: 160px;
+  margin: 0;
+}
+
+.pf-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.pf-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 10px 24px rgba(15, 31, 61, 0.04);
+}
+
+.pf-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pf-card-head h2,
+.pf-card-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.pf-card-head p {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.pf-setting-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px 18px;
+}
+
+.pf-setting-grid .pp-field {
+  margin: 0;
+}
+
+.pf-setting-note {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.pf-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pf-inline:focus-within {
+  outline: 2px solid color-mix(in srgb, var(--brand) 35%, transparent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.pf-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pf-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.pf-pagination-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.pf-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  justify-content: flex-end;
+  background: rgba(7, 22, 52, 0.42);
+}
+
+.pf-drawer {
+  width: min(620px, 94vw);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  box-shadow: -18px 0 42px rgba(7, 22, 52, 0.22);
+}
+
+.pf-drawer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.pf-drawer-head h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.pf-drawer-head p {
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.pf-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 20px 28px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.pf-json {
+  margin: 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #f7f9fe;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.pf-kv {
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.pf-kv dt {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.pf-kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.pf-avatar-preview {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #f7f9fe;
+  padding: 6px;
+  object-fit: contain;
+}
+
+.pf-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pf-brand-row strong {
+  display: block;
+  font-size: 13px;
+}
+
+.pf-brand-row small {
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.pf-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.pf-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.pf-check-row input {
+  margin-top: 2px;
+}
+
+.pf-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  background: #f1f4fb;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+.pf-muted {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.pf-error-text {
+  color: var(--danger);
+  font-size: 12.5px;
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .pf-toolbar-actions {
+    margin-left: 0;
+  }
+
+  .pf-kv {
+    grid-template-columns: 1fr;
+  }
+}

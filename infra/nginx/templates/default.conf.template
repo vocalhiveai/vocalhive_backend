@@ -1,0 +1,174 @@
+# VocalHive Super Admin — nginx server block (rendered from a template at container start).
+# Only ${S3_PUBLIC_ORIGIN} and ${SENTRY_INGEST_ORIGIN} are substituted by the nginx entrypoint;
+# nginx variables such as $host, $uri and $http_upgrade are left untouched.
+
+upstream vocalhive_web {
+  server web:3000;
+}
+
+upstream vocalhive_api {
+  server api:4000;
+}
+
+upstream vocalhive_grafana {
+  server grafana:3000;
+}
+
+server {
+  listen 80 default_server;
+  listen [::]:80 default_server;
+  server_name _;
+
+  # Security headers (build.md sections 8.7 and 11).
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: ${S3_PUBLIC_ORIGIN}; connect-src 'self' ${SENTRY_INGEST_ORIGIN}; frame-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'" always;
+  # Enable HSTS after TLS is terminated on this proxy (see the TLS-ready block at the end).
+  # add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header X-Frame-Options "DENY" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+
+  # Health endpoint for the nginx container healthcheck.
+  location = /healthz {
+    access_log off;
+    default_type text/plain;
+    return 200 "ok\n";
+  }
+
+  # Never serve dotfiles.
+  location ~ /\.(?!well-known) {
+    deny all;
+  }
+
+  # Super Admin web app.
+  location / {
+    proxy_pass http://vocalhive_web;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Request-Id $request_id;
+    proxy_read_timeout 60s;
+  }
+
+  # Swagger UI uses an inline boot script and inline styles. Setting add_header here replaces the
+  # server-level headers, so repeat the security headers and relax only script-src for /api/docs.
+  location /api/docs {
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+
+    proxy_pass http://vocalhive_api;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Request-Id $request_id;
+    proxy_read_timeout 60s;
+  }
+
+  location /api/docs/ {
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+
+    proxy_pass http://vocalhive_api;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Request-Id $request_id;
+    proxy_read_timeout 60s;
+  }
+
+  # REST API (Swagger UI has its own locations above).
+  location /api/ {
+    proxy_pass http://vocalhive_api;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Request-Id $request_id;
+    proxy_read_timeout 120s;
+  }
+
+  # Socket.IO with WebSocket upgrade.
+  location /socket.io/ {
+    proxy_pass http://vocalhive_api;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_buffering off;
+    proxy_cache off;
+    proxy_read_timeout 3600s;
+  }
+
+  # Grafana, served under /grafana, allowed only from private networks and loopback.
+  # Prometheus is never proxied; it stays on the internal Docker network only.
+  location = /grafana {
+    return 301 /grafana/;
+  }
+
+  location /grafana/ {
+    allow 127.0.0.1;
+    allow ::1;
+    allow 10.0.0.0/8;
+    allow 172.16.0.0/12;
+    allow 192.168.0.0/16;
+    deny all;
+
+    # Grafana boots with an inline script and uses websockets, so the console CSP above would block it.
+    # Setting any add_header here replaces the server-level headers, so repeat the security headers.
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws: wss:; frame-src 'self'; object-src 'none'; base-uri 'self'" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    proxy_pass http://vocalhive_grafana;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection $connection_upgrade;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 60s;
+  }
+}
+
+# TLS-ready server block (build.md section 11).
+# To enable HTTPS:
+#   1. Put fullchain.pem and privkey.pem in infra/nginx/certs/ and mount that folder at
+#      /etc/nginx/certs:ro on the nginx service.
+#   2. Publish "443:443" in docker-compose.yml.
+#   3. Uncomment the block below and copy the location blocks from the port 80 server above.
+#
+# server {
+#   listen 443 ssl default_server;
+#   listen [::]:443 ssl default_server;
+#   http2 on;
+#   server_name admin.example.com;
+#
+#   ssl_certificate /etc/nginx/certs/fullchain.pem;
+#   ssl_certificate_key /etc/nginx/certs/privkey.pem;
+#   ssl_protocols TLSv1.2 TLSv1.3;
+#   ssl_prefer_server_ciphers off;
+#   ssl_session_cache shared:SSL:10m;
+#   ssl_session_timeout 1d;
+#
+#   add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+#   # ... the same add_header lines and location blocks as the port 80 server ...
+# }

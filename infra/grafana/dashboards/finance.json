@@ -1,0 +1,109 @@
+{
+  "uid": "vocalhive-finance",
+  "title": "VocalHive — Finance",
+  "description": "Finance jobs, failed payouts, outbox delivery and API health for money flows.",
+  "tags": ["vocalhive", "finance"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-24h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Failed withdrawals (24h)",
+      "gridPos": { "h": 6, "w": 8, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short", "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "red", "value": 10 }] } }, "overrides": [] },
+      "targets": [{ "refId": "A", "expr": "max(withdrawals_failed_24h{job=\"worker\"})", "legendFormat": "failed withdrawals" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Finance jobs finished (1h)",
+      "gridPos": { "h": 6, "w": 8, "x": 8, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(jobs_total{job=\"worker\",queue=~\"finance\\\\..*\"}[1h]))",
+          "legendFormat": "finance jobs"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Failed finance jobs (1h)",
+      "gridPos": { "h": 6, "w": 8, "x": 16, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(jobs_total{job=\"worker\",queue=~\"finance\\\\..*\",status=\"failed\"}[1h]))",
+          "legendFormat": "failed finance jobs"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Finance job outcomes by queue",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "ops" }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (queue, status) (rate(jobs_total{job=\"worker\",queue=~\"finance\\\\..*\"}[10m]))",
+          "legendFormat": "{{queue}} · {{status}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Finance job duration p95",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, queue) (rate(job_duration_seconds_bucket{job=\"worker\",queue=~\"finance\\\\..*\"}[10m])))",
+          "legendFormat": "{{queue}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Finance API error ratio",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "percentunit" }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(http_requests_total{job=\"api\",route=~\"/api/v1/admin/finance.*\",status=~\"5..\"}[5m])) / clamp_min(sum(rate(http_requests_total{job=\"api\",route=~\"/api/v1/admin/finance.*\"}[5m])), 0.001)",
+          "legendFormat": "5xx ratio"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Outbox pending and lag",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "targets": [
+        { "refId": "A", "expr": "max(outbox_pending{job=\"worker\"})", "legendFormat": "pending" },
+        { "refId": "B", "expr": "max(outbox_lag_seconds{job=\"worker\"})", "legendFormat": "lag seconds" }
+      ]
+    }
+  ]
+}

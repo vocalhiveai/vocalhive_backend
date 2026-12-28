@@ -1,0 +1,73 @@
+# Metric names come from apps/api/src/platform/infrastructure/metrics.service.ts and
+# apps/worker/src/metrics.ts: http_requests_total, http_request_duration_seconds_bucket,
+# queue_depth, outbox_lag_seconds, withdrawals_failed_24h and default process metrics.
+groups:
+  - name: vocalhive-infrastructure
+    rules:
+      - alert: ScrapeTargetDown
+        expr: up == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: '{{ $labels.job }} target {{ $labels.instance }} is down'
+          description: 'Prometheus has failed to scrape {{ $labels.job }} ({{ $labels.instance }}) for 2 minutes.'
+
+      - alert: ApiHighErrorRate
+        expr: >-
+          sum(rate(http_requests_total{job="api",status=~"5.."}[5m]))
+          / clamp_min(sum(rate(http_requests_total{job="api"}[5m])), 0.001) > 0.05
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'API 5xx error rate is above 5%'
+          description: 'More than 5% of API requests returned a 5xx response for 10 minutes.'
+
+      - alert: ApiLatencyP95High
+        expr: >-
+          histogram_quantile(0.95,
+            sum by (le) (rate(http_request_duration_seconds_bucket{job="api"}[5m])))
+          > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'API p95 latency is above 1 second'
+          description: 'The 95th percentile API request latency stayed above 1s for 10 minutes.'
+
+      - alert: WorkerMemoryHigh
+        expr: process_resident_memory_bytes{job="worker"} > 1073741824
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Worker memory use is above 1 GiB'
+          description: 'The worker process resident memory stayed above 1 GiB for 10 minutes.'
+
+      - alert: QueueBacklogHigh
+        expr: sum by (queue) (queue_depth{job="worker",state="waiting"}) > 500
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Queue {{ $labels.queue }} has more than 500 waiting jobs'
+          description: 'The waiting job count for {{ $labels.queue }} stayed above 500 for 10 minutes.'
+
+      - alert: OutboxLagHigh
+        expr: max(outbox_lag_seconds{job="worker"}) > 300
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'Outbox lag is above 5 minutes'
+          description: 'The oldest pending outbox event is older than 300 seconds for 5 minutes.'
+
+      - alert: FailedPayoutsHigh
+        expr: max(withdrawals_failed_24h{job="worker"}) > 10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'More than 10 failed payouts in the last 24 hours'
+          description: 'The worker reports more than 10 withdrawals in the failed state in the last 24 hours.'

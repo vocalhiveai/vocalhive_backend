@@ -1,0 +1,39 @@
+{
+  "name": "vocalhive-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "VocalHive Super Admin Console — backend workspace (API, worker, shared packages and admin web app)",
+  "packageManager": "pnpm@10.31.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "turbo run typecheck",
+    "check": "pnpm lint && pnpm typecheck && pnpm build && pnpm assets:audit",
+    "assets:audit": "node scripts/assets-audit.mjs",
+    "docs:coverage": "node scripts/mobile-coverage.mjs",
+    "setup": "node scripts/setup-env.mjs && docker compose up -d && node scripts/wait-for-health.mjs",
+    "setup:dev": "node scripts/setup-env.mjs && docker compose -f docker-compose.dev.yml up -d && node scripts/wait-for-health.mjs --file docker-compose.dev.yml",
+    "setup:prod": "node scripts/setup-env.mjs && docker compose up -d && node scripts/wait-for-health.mjs",
+    "stack:recreate": "node scripts/recreate-api-worker.mjs",
+    "db:generate": "pnpm --filter @vocalhive/db db:generate",
+    "db:migrate": "pnpm --filter @vocalhive/db db:migrate",
+    "db:seed": "pnpm --filter @vocalhive/db db:seed",
+    "db:reset": "pnpm --filter @vocalhive/db db:reset"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "turbo": "^2.11.17",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

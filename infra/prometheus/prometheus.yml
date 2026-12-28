@@ -1,0 +1,25 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    stack: vocalhive
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # NestJS API metrics (prom-client at /metrics, added in Phase 3).
+  - job_name: api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:4000"]
+
+  # BullMQ worker metrics (prom-client at /metrics, added in Phase 3).
+  - job_name: worker
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["worker:9464"]

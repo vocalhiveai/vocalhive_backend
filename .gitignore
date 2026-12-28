@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+out/
+*.tsbuildinfo
+.turbo/
+
+# Test output
+coverage/
+playwright-report/
+test-results/
+
+# Test code and test data (not pushed)
+Users/
+packages/testing/
+**/tests/
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+packages/db/src/seed/demo.ts
+
+# Local environment and installation secrets
+.env
+.env.*
+!.env.example
+.setup-token
+
+# Editor and OS junk
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*

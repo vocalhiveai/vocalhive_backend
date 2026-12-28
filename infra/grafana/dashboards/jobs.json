@@ -1,0 +1,105 @@
+{
+  "uid": "vocalhive-jobs",
+  "title": "VocalHive — Jobs",
+  "description": "BullMQ job throughput, failures, duration, queue depth, outbox backlog and worker health.",
+  "tags": ["vocalhive", "jobs"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Worker up",
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "max(vocalhive_worker_up{job=\"worker\"})", "legendFormat": "worker" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Outbox pending",
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "max(outbox_pending{job=\"worker\"})", "legendFormat": "pending" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Outbox lag (seconds)",
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "max(outbox_lag_seconds{job=\"worker\"})", "legendFormat": "lag" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Queues with failed jobs",
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "count(sum by (queue) (queue_depth{job=\"worker\",state=\"failed\"}) > 0)", "legendFormat": "queues" }]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Queue depth by queue and state",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (queue, state) (queue_depth{job=\"worker\",state=~\"waiting|active|delayed|failed\"})",
+          "legendFormat": "{{queue}} · {{state}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Job throughput by status",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "ops" }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status) (rate(jobs_total{job=\"worker\"}[5m]))",
+          "legendFormat": "{{status}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Job duration p95 by queue",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "histogram_quantile(0.95, sum by (le, queue) (rate(job_duration_seconds_bucket{job=\"worker\"}[5m])))",
+          "legendFormat": "{{queue}}"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Failed jobs rate by queue",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": { "defaults": { "unit": "ops" }, "overrides": [] },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (queue) (rate(jobs_total{job=\"worker\",status=\"failed\"}[10m]))",
+          "legendFormat": "{{queue}}"
+        }
+      ]
+    }
+  ]
+}
